@@ -232,7 +232,7 @@ body.mode-res #gvp .sph{fill:light-dark(#cfe0e3,#141b1e)}
 .rvf{fill:none;stroke:light-dark(#e8f4fb,#a8d4ee);stroke-width:1.1;vector-effect:non-scaling-stroke;stroke-dasharray:3 11;stroke-linecap:round;animation:rflow 1.6s linear infinite;opacity:.9}
 @keyframes rflow{to{stroke-dashoffset:-28}}
 .ld{fill:transparent;stroke:transparent;stroke-width:1.5;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .25s,stroke .25s,transform .25s,filter .25s;transform-box:fill-box}
-.ld:hover,.ld.sel{fill:light-dark(rgba(255,250,236,.38),rgba(255,240,210,.1));stroke:light-dark(#6c5a44,#d9c7a7);stroke-dasharray:5 4;transform:translateY(-4px);filter:drop-shadow(0 5px 4px rgba(40,25,10,.35))}
+.ld:hover,.ld.sel{fill:light-dark(rgba(255,250,236,.22),rgba(255,240,210,.07));stroke:light-dark(#6c5a44,#d9c7a7);stroke-width:2;stroke-dasharray:6 4;filter:drop-shadow(0 0 5px light-dark(rgba(255,248,225,.9),rgba(0,0,0,.6)))}
 .ld.sel{stroke-dasharray:none;stroke:var(--acc)}
 .ll{pointer-events:none}
 .ll text{font:italic 600 15px "Cormorant Garamond",Georgia,serif;fill:light-dark(#4a3a28,#e6d6b8);text-anchor:middle;paint-order:stroke;stroke:light-dark(rgba(246,238,220,.85),rgba(20,16,12,.85));stroke-width:3.5px;letter-spacing:.02em}
@@ -518,7 +518,7 @@ function apply() {
   vp.setAttribute("transform", `translate(${tx} ${ty}) scale(${k})`);
   const s = 1 / k;
   for (const it of scaled) it.el.setAttribute("transform", `translate(${it.pos[0]} ${it.pos[1]}) scale(${s})`);
-  if (MODE === "res") for (const e of rsc) e.setAttribute("transform", `scale(${s})`);
+  if (MODE === "res") { for (const e of rsc) e.setAttribute("transform", `scale(${s})`); const f = Math.min(1, 1.5 * s).toFixed(4); if (f !== rpf) { rpf = f; for (const e of rpat) e.setAttribute("patternTransform", `scale(${f})${e.id === "bp-fertile" ? " rotate(-24)" : ""}`); } }
   if (!labRaf) labRaf = requestAnimationFrame(() => { labRaf = 0; relabel(); });
 }
 const zmax = () => MODE !== "circle" ? 9 : 2.6;
@@ -671,7 +671,7 @@ const MOVER = {
   canoe: '<path d="M-12-1c5 5 19 5 24 0-6 2-18 2-24 0z"/><circle cx="-1" cy="-5" r="2"/><path class="lg" d="M-1-3v3M3-7l-4 9M-9-4h18"/>'
 };
 const SEA = new Set(["ship", "boat", "canoe"]);
-const rsc = [];
+const rsc = []; let rpf = ""; const rpat = [];
 if (R && G) {
   R.pats.forEach(p => PAT[p.id] = p); R.lands.forEach(l => LAND[l.id] = l); R.res.forEach(r => RSO[r.id] = r); R.routes.forEach(r => RTE[r.id] = r);
   const lg = document.createElementNS(NS, "g"); lg.id = "rlay"; $("#gbase").after(lg);
@@ -687,6 +687,7 @@ if (R && G) {
     pat("fertile", 11, 11, 0, `<path class="pr" d="M0 2.5h11M0 6h11M0 9.5h11"/><circle class="pk" cx="5" cy="4.3" r=".55"/><circle class="pk" cx="9" cy="7.8" r=".55"/>`, ' patternTransform="rotate(-24)"') +
     Object.entries(MOVER).map(([k, d]) => `<g id="mv-${k}" class="mvi${SEA.has(k) ? " sea" : ""}">${d}</g>`).join("") +
     Object.entries(GLYPH).map(([k, d]) => `<g id="gl-${k}">${d}</g>`).join(""));
+  document.querySelectorAll("#gdefs pattern[id^=bp-]").forEach(e => rpat.push(e));
   const order = ["desert", "steppe", "fertile", "forest", "jungle", "mountain"];
   let h = `<g id="rbio" clip-path="url(#rclip)">${order.filter(b => R.biomes[b]).map(b => `<path class="bio b-${b}" d="${R.biomes[b]}" fill="url(#bp-${b})"/>`).join("")}</g>`;
   h += `<g id="rriv">${R.rivers.map(d => `<path class="rv" d="${d}"/><path class="rvf" d="${d}"/>`).join("")}</g>`;
