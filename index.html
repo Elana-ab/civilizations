@@ -209,6 +209,93 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px m
 .acr a{color:inherit}
 .acr li{margin:3px 0}
 @media(max-width:899px){.ag{grid-template-columns:minmax(0,1fr);gap:0}.fbox{position:static;margin-bottom:8px}.ag .aside{order:-1}.ah img{height:min(42vh,360px)}}
+:root{--sfight:light-dark(#b23a2a,#f08a74);--strade:light-dark(#2f6f9f,#7fb7e6);--sinvent:light-dark(#7b4fa0,#c39be6);--sprotected:light-dark(#4f7f3a,#9ccc7e)}
+.s-fight{--c:var(--sfight)}.s-trade{--c:var(--strade)}.s-invent{--c:var(--sinvent)}.s-protected{--c:var(--sprotected)}
+body.mode-res #glow{display:none}
+#gvp #rlay{display:none}
+body.mode-res #gvp #rlay{display:inline}
+body.mode-res #gvp .land{fill:light-dark(#efe2c4,#221b14)}
+body.mode-res #gvp .sph{fill:light-dark(#cfe0e3,#141b1e)}
+.pb{stroke:none}
+.pb-desert{fill:light-dark(#ecd49b,#4c3d22)}.pb-steppe{fill:light-dark(#e4e0a6,#3a3a22)}.pb-jungle{fill:light-dark(#a9c785,#1f3519)}.pb-forest{fill:light-dark(#cbd8a8,#26321e)}.pb-mountain{fill:light-dark(#dccab0,#3b3128)}.pb-fertile{fill:light-dark(#c4d784,#2f3d1a)}
+.pd{fill:light-dark(#b48a44,#a98a52)}
+.ps{fill:none;stroke:light-dark(#b48a44,#a08350);stroke-width:.7;stroke-linecap:round}
+.pg{fill:none;stroke:light-dark(#7d8a3a,#9aa55a);stroke-width:.75;stroke-linecap:round}
+.pj{fill:light-dark(#4f7d34,#4d7a3a);stroke:light-dark(#36592a,#2a4620);stroke-width:.4}
+.pf path:first-child,.pf path{fill:light-dark(#5e7f43,#5b7d48);stroke:light-dark(#425f2e,#34502a);stroke-width:.4}
+.pm{fill:none;stroke:light-dark(#6e5537,#b49a76);stroke-width:.85;stroke-linejoin:round;stroke-linecap:round}
+.ph{fill:none;stroke:light-dark(#8d7352,#8f7a5c);stroke-width:.5}
+.pr{fill:none;stroke:light-dark(#7ea13c,#6f8f3a);stroke-width:1.1}
+.pk{fill:light-dark(#c19a2a,#c9a64a)}
+.bio{opacity:.88}
+.rv{fill:none;stroke:light-dark(#5d93b8,#4f88ad);stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.rvf{fill:none;stroke:light-dark(#e8f4fb,#a8d4ee);stroke-width:1.1;vector-effect:non-scaling-stroke;stroke-dasharray:3 11;stroke-linecap:round;animation:rflow 1.6s linear infinite;opacity:.9}
+@keyframes rflow{to{stroke-dashoffset:-28}}
+.ld{fill:transparent;stroke:transparent;stroke-width:1.5;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .25s,stroke .25s,transform .25s,filter .25s;transform-box:fill-box}
+.ld:hover,.ld.sel{fill:light-dark(rgba(255,250,236,.38),rgba(255,240,210,.1));stroke:light-dark(#6c5a44,#d9c7a7);stroke-dasharray:5 4;transform:translateY(-4px);filter:drop-shadow(0 5px 4px rgba(40,25,10,.35))}
+.ld.sel{stroke-dasharray:none;stroke:var(--acc)}
+.ll{pointer-events:none}
+.ll text{font:italic 600 15px "Cormorant Garamond",Georgia,serif;fill:light-dark(#4a3a28,#e6d6b8);text-anchor:middle;paint-order:stroke;stroke:light-dark(rgba(246,238,220,.85),rgba(20,16,12,.85));stroke-width:3.5px;letter-spacing:.02em}
+.ll.sel text{fill:var(--acc)}
+.rtl{fill:none;stroke:light-dark(#8a5a2b,#d4a46c);stroke-width:1.8;vector-effect:non-scaling-stroke;stroke-dasharray:7 5;opacity:.8}
+.rt.sea .rtl{stroke:light-dark(#2f6f9f,#7fb7e6);stroke-dasharray:2 5;stroke-linecap:round;stroke-width:2}
+.rth{fill:none;stroke:transparent;stroke-width:14;vector-effect:non-scaling-stroke;cursor:pointer}
+.rt:hover .rtl,.rt.sel .rtl{stroke-width:3.4;opacity:1}
+.rt.off,.mv.off{display:none}
+.mvi>*{fill:light-dark(#3b2a1a,#efe0c2);stroke:light-dark(#f6efe0,#1d1712);stroke-width:1.1;paint-order:stroke;stroke-linejoin:round}
+.mvi.sea>*{fill:light-dark(#24466a,#cfe3f2)}
+.mvi .lg{fill:none;stroke:light-dark(#3b2a1a,#efe0c2);stroke-width:1.3;stroke-linecap:round}
+.mvi.sea .lg{stroke:light-dark(#24466a,#cfe3f2)}
+.mv{cursor:pointer}
+.rs{cursor:pointer}
+.rs .rb{fill:light-dark(#fbf6ea,#241d16);stroke:var(--rc);stroke-width:1.8;filter:drop-shadow(0 1px 1.5px rgba(40,25,10,.35));transition:transform .2s}
+.rs .rg{fill:var(--rc);stroke:light-dark(#3b2a1a,#000);stroke-width:.6}
+.rs .rg .ln{fill:none;stroke:var(--rc);stroke-width:1.2;stroke-linecap:round}
+.rs .sp{fill:light-dark(#e2b23a,#ffd877);transform-box:fill-box;transform-origin:center;animation:spark 3s ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes spark{0%,62%,100%{opacity:0;scale:.3}74%{opacity:1;scale:1.25}86%{opacity:.7;scale:.8}}
+.rs:hover .rb,.rs.sel .rb{transform:scale(1.25);stroke-width:2.6}
+body.mode-res:not(.rh-st) #mnodes .n[data-s=fight] .dotc{fill:var(--sfight)}
+body.mode-res:not(.rh-st) #mnodes .n[data-s=trade] .dotc{fill:var(--strade)}
+body.mode-res:not(.rh-st) #mnodes .n[data-s=invent] .dotc{fill:var(--sinvent)}
+body.mode-res:not(.rh-st) #mnodes .n[data-s=protected] .dotc{fill:var(--sprotected)}
+body.rh-bio #rbio,body.rh-riv #rriv,body.rh-lands #rland,body.rh-lands #rlab,body.rh-res #rres,body.rh-rt #rrt,body.rh-rt #rmv{display:none}
+#threads .pc{display:none}
+body.mode-res #threads .pc{display:inline-flex;align-items:center}
+body.mode-res #threads .chip[data-th]{display:none}
+#rleg{position:absolute;left:72px;bottom:16px;z-index:5;max-width:250px;background:color-mix(in srgb,var(--paper) 93%,transparent);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;box-shadow:0 2px 10px rgba(40,25,10,.12)}
+#rleg summary{cursor:pointer;font:600 16px "Cormorant Garamond",Georgia,serif;min-height:28px;display:flex;align-items:center}
+#rleg .lys{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+#rleg .lys button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 9px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:inherit;cursor:pointer}
+#rleg .lys button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+#rleg .sts{display:grid;gap:4px;margin-bottom:6px}
+#rleg .sts>span{display:flex;align-items:center;gap:7px}
+#rleg p{margin:4px 0 2px;color:var(--mute);font-size:12px;line-height:1.4}
+.sw{display:inline-block;width:14px;height:10px;border-radius:3px;flex:none}
+.sw-bio{background:linear-gradient(90deg,#ecd49b 0 33%,#a9c785 33% 66%,#dccab0 66%)}
+.sw-riv{background:#5d93b8;height:4px}
+.sw-lands{border:1.5px dashed var(--mute);background:none}
+.sw-res{border-radius:50%;width:11px;height:11px;border:2px solid #d9a514;background:var(--paper)}
+.sw-rt{height:0;border-top:2px dashed #8a5a2b;border-radius:0}
+.sw-st{border-radius:50%;width:11px;height:11px;background:conic-gradient(var(--sfight) 0 25%,var(--strade) 0 50%,var(--sinvent) 0 75%,var(--sprotected) 0)}
+#rtip{position:absolute;left:0;top:0;z-index:7;pointer-events:none;max-width:240px;background:var(--ink);color:var(--paper);border-radius:10px;padding:7px 11px;display:grid;gap:1px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#rtip b{font:600 17px "Cormorant Garamond",Georgia,serif}
+#rtip small{font-size:11.5px;opacity:.75}
+#rtip[hidden]{display:none}
+.stg{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--c);color:var(--ink);font-size:13px;white-space:nowrap}
+.stg .dot{background:var(--c)}
+.nat{border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.nat p{margin:8px 0}
+.lph{margin:12px 0 4px}
+.lph img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover;border-radius:10px;background:var(--line)}
+.lph figcaption{font-size:12px;color:var(--mute);margin-top:5px}
+.lph a{color:inherit}
+.cav{color:var(--mute);font-style:italic}
+.pcs{display:grid;gap:6px}
+.pcs>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+.mvw{display:flex;align-items:center;gap:10px}
+.mvw svg{width:40px;height:36px;flex:none}
+@media(max-width:640px){#rleg{max-width:calc(100% - 84px);left:68px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){.rvf,.rs .sp{animation:none}.rs .sp{opacity:0}}
 @media(prefers-reduced-motion:reduce){.e,.n{transition:none}}
 </style>
 </head>
@@ -219,7 +306,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px m
     <input id="q" type="search" placeholder="Найти цивилизацию…" autocomplete="off" aria-label="Поиск по карте">
     <div id="res" hidden></div>
   </div>
-  <div class="seg" role="group" id="mode"><button data-m="circle" aria-pressed="true">Круг</button><button data-m="map" aria-pressed="false">Карта</button></div>
+  <div class="seg" role="group" id="mode"><button data-m="circle" aria-pressed="true">Круг</button><button data-m="map" aria-pressed="false">Карта</button><button data-m="res" aria-pressed="false">Ресурсы</button></div>
   <button class="btn" id="lang">EN</button>
   <button class="btn" id="how">Как читать карту</button>
 </header>
@@ -255,6 +342,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px m
 <script src="data.js"></script>
 <script src="data_en.js"></script>
 <script src="geo.js"></script>
+<script src="res.js"></script>
 <script src="articles/credits.js"></script>
 <script>
 {
@@ -373,7 +461,7 @@ D.regions.forEach(rg => {
   const ra = RMAX + 55, [ax, ay] = P(ra, rg.a0 + 0.02), [bx, by] = P(ra, rg.a1 - 0.02);
   h += `<path class="arc" style="--c:var(--${rg.id})" d="M${ax} ${ay}A${ra} ${ra} 0 0 1 ${bx} ${by}"/>`;
 });
-h += `<circle r="${GR}" class="gring" data-id="global"><title>${esc(byId.global.n)}</title></circle>`;
+h += `<circle r="${GR}" class="gring" data-id="global"><title>Атлас цивилизаций · World Civilizations Atlas</title></circle>`;
 $("#bg").innerHTML = h;
 
 const short = n => n.length > 20 && n.includes(" ") ? (() => { const m = n.length / 2; let best = -1; for (let i = 0; i < n.length; i++) if (n[i] === " " && (best < 0 || Math.abs(i - m) < Math.abs(best - m))) best = i; return [n.slice(0, best), n.slice(best + 1)]; })() : [n];
@@ -400,7 +488,7 @@ const edgeEls = [...document.querySelectorAll("#edges path")].map(p => ({ el: p,
 
 /* подписи эпох и регионов — постоянного экранного размера */
 const labs = [];
-const addLab = (x, y, html, cls, style) => { const g = document.createElementNS(NS, "g"); g.setAttribute("class", "lab " + cls); if (style) g.setAttribute("style", style); g.innerHTML = html; $(MODE === "map" ? "#mlabs" : "#labs").appendChild(g); const L = { el: g, pos: [x, y] }; labs.push(L); scaled.push(L); return L; };
+const addLab = (x, y, html, cls, style) => { const g = document.createElementNS(NS, "g"); g.setAttribute("class", "lab " + cls); if (style) g.setAttribute("style", style); g.innerHTML = html; $(MODE !== "circle" ? "#mlabs" : "#labs").appendChild(g); const L = { el: g, pos: [x, y] }; labs.push(L); scaled.push(L); return L; };
 D.regions.forEach(rg => { const [x, y] = P(RLAB, rg.am); addLab(x, y, `<text y="7">${esc(rg.n)}</text>`, "rl", `--c:var(--${rg.id})`); });
 D.eras.forEach((e, i) => { if (!i) return; const r = (STOPS[i][1] + STOPS[i + 1][1]) / 2, [x, y] = P(r, REG.eu.a0); addLab(x, y, `<text class="t1" y="-2">${esc(e.n)}</text><text class="t2" y="14">${esc(fmtY(e.y0))}</text>`, "el"); });
 const ringEl = document.createElementNS(NS, "g"); ringEl.setAttribute("class", "tr"); ringEl.innerHTML = `<circle r="100"/>`; $("#trg").appendChild(ringEl); ringEl.style.display = "none";
@@ -413,7 +501,7 @@ if (G) {
   $("#gdefs").innerHTML = D.regions.map(r => `<radialGradient id="gg-${r.id}"><stop offset="0" style="stop-color:var(--${r.id});stop-opacity:.42"/><stop offset=".6" style="stop-color:var(--${r.id});stop-opacity:.2"/><stop offset="1" style="stop-color:var(--${r.id});stop-opacity:.04"/></radialGradient>`).join("");
   $("#gbase").innerHTML = `<g transform="translate(0 ${G.dy})"><path class="sph" d="${G.sphere}"/><path class="grat" d="${G.grat}"/><path class="land" d="${G.land}"/></g>`;
   let gh = "", mh = "";
-  items.slice().sort((a, b) => b.mr - a.mr).forEach(it => { if (!it.mpos) return; gh += `<circle class="gl" data-id="${it.id}" cx="${it.mpos[0]}" cy="${it.mpos[1]}" r="${Math.max(it.mr, 14)}" fill="url(#gg-${it.r})" style="--c:var(--${it.r})"><title>${esc(it.n)}</title></circle>`; });
+  items.slice().sort((a, b) => b.mr - a.mr).forEach(it => { if (!it.mpos) return; gh += `<circle class="gl" data-id="${it.id}" cx="${it.mpos[0]}" cy="${it.mpos[1]}" r="${Math.max(it.mr, 14)}" fill="url(#gg-${it.r})" style="--c:var(--${it.r})"><title>Атлас цивилизаций · World Civilizations Atlas</title></circle>`; });
   $("#glow").innerHTML = gh;
   items.forEach(it => { if (it.mpos) mh += it.cel.outerHTML; });
   $("#mnodes").innerHTML = mh;
@@ -430,11 +518,12 @@ function apply() {
   vp.setAttribute("transform", `translate(${tx} ${ty}) scale(${k})`);
   const s = 1 / k;
   for (const it of scaled) it.el.setAttribute("transform", `translate(${it.pos[0]} ${it.pos[1]}) scale(${s})`);
+  if (MODE === "res") for (const e of rsc) e.setAttribute("transform", `scale(${s})`);
   if (!labRaf) labRaf = requestAnimationFrame(() => { labRaf = 0; relabel(); });
 }
-const zmax = () => MODE === "map" ? 9 : 2.6;
-function fitK() { const v = vis(); if (MODE === "map") return Math.min((v.w - 24) / G.w, (v.h - 24) / G.h); return Math.min((v.w - 130) / (2 * RLAB), (v.h - 56) / (2 * RLAB)); }
-function fit(animate) { const nk = fitK(), v = vis(), c = MODE === "map" ? [G.w / 2, G.h / 2] : [0, 0]; kmin = nk * 0.8; go(nk, v.cx - c[0] * nk, v.cy - c[1] * nk, animate); }
+const zmax = () => MODE !== "circle" ? 9 : 2.6;
+function fitK() { const v = vis(); if (MODE !== "circle") return Math.min((v.w - 24) / G.w, (v.h - 24) / G.h); return Math.min((v.w - 130) / (2 * RLAB), (v.h - 56) / (2 * RLAB)); }
+function fit(animate) { const nk = fitK(), v = vis(), c = MODE !== "circle" ? [G.w / 2, G.h / 2] : [0, 0]; kmin = nk * 0.8; go(nk, v.cx - c[0] * nk, v.cy - c[1] * nk, animate); }
 function go(nk, ntx, nty, animate) {
   cancelAnimationFrame(anim);
   if (!animate || reduce) { k = nk; tx = ntx; ty = nty; apply(); return; }
@@ -442,12 +531,12 @@ function go(nk, ntx, nty, animate) {
   const step = t => { let p = Math.min(1, (t - t0) / 480); p = 1 - (1 - p) ** 3; k = k0 + (nk - k0) * p; tx = x0 + (ntx - x0) * p; ty = y0 + (nty - y0) * p; apply(); if (p < 1) anim = requestAnimationFrame(step); };
   anim = requestAnimationFrame(step);
 }
-function focusOn(id) { const it = byId[id]; if (!it || !it.pos) return; touched = true; const v = vis(), nk = MODE === "map" ? Math.max(k, fitK() * 2.2) : Math.max(k, Math.min(0.75, fitK() * 2.6)); go(nk, v.cx - it.pos[0] * nk, v.cy - it.pos[1] * nk, true); }
-function focusSet(ids) {
-  const pts = ids.map(i => byId[i]).filter(i => i && i.pos).map(i => i.pos); if (!pts.length) return; touched = true;
+function focusOn(id) { const it = byId[id]; if (!it || !it.pos) return; touched = true; const v = vis(), nk = MODE !== "circle" ? Math.max(k, fitK() * 2.2) : Math.max(k, Math.min(0.75, fitK() * 2.6)); go(nk, v.cx - it.pos[0] * nk, v.cy - it.pos[1] * nk, true); }
+function focusSet(ids, extra) {
+  const pts = ids.map(i => byId[i]).filter(i => i && i.pos).map(i => i.pos).concat(extra || []); if (!pts.length) return; touched = true;
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-  const pd = MODE === "map" ? 60 : 160, x0 = Math.min(...xs) - pd, x1 = Math.max(...xs) + pd, y0 = Math.min(...ys) - pd * .75, y1 = Math.max(...ys) + pd;
-  const v = vis(), nk = Math.min(MODE === "map" ? 4 : 1.1, Math.max(kmin, Math.min(v.w / (x1 - x0), v.h / (y1 - y0))));
+  const pd = MODE !== "circle" ? 60 : 160, x0 = Math.min(...xs) - pd, x1 = Math.max(...xs) + pd, y0 = Math.min(...ys) - pd * .75, y1 = Math.max(...ys) + pd;
+  const v = vis(), nk = Math.min(MODE !== "circle" ? 4 : 1.1, Math.max(kmin, Math.min(v.w / (x1 - x0), v.h / (y1 - y0))));
   go(nk, v.cx - (x0 + x1) / 2 * nk, v.cy - (y0 + y1) / 2 * nk, true);
 }
 function zoomAt(px, py, f) { const nk = Math.min(zmax(), Math.max(kmin, k * f)); tx = px - (px - tx) * nk / k; ty = py - (py - ty) * nk / k; k = nk; apply(); }
@@ -473,7 +562,7 @@ function relabel() {
 }
 
 /* ── состояние ── */
-const S = { sel: null, thread: null, year: null, hover: null };
+const S = { sel: null, thread: null, year: null, hover: null, pat: null };
 const TH = {}; D.threads.forEach(t => TH[t.id] = t);
 function threadLinks(t) { const out = []; t.steps.forEach((s, i) => { const from = s[2] === "-" ? null : (s[2] || (i ? t.steps[i - 1][0] : null)); if (from) out.push([from, s[0]]); }); return out; }
 function refresh() {
@@ -481,19 +570,21 @@ function refresh() {
   if (S.sel) { foc.add(S.sel); D.edges.forEach(([a, b], i) => { if (a === S.sel || b === S.sel) { foc.add(a); foc.add(b); hot.add(i); } }); (byId[S.sel].rel || []).forEach(x => foc.add(x)); }
   const T = S.thread && TH[S.thread];
   if (T) T.steps.forEach(s => foc.add(s[0]));
+  const PG = S.pat && PAT[S.pat] ? PAT[S.pat].c : null;
+  if (PG) PG.forEach(x => foc.add(x));
   items.forEach(it => {
     let dim = false;
     if (S.year != null && !(it.y0 <= S.year && S.year <= it.y1)) dim = true;
-    if ((S.sel || T) && !foc.has(it.id)) dim = true;
+    if ((S.sel || T || PG) && !foc.has(it.id)) dim = true;
     it.dim = dim; it.foc = foc.has(it.id);
     if (it.cel) { it.cel.classList.toggle("dim", dim); it.cel.classList.toggle("sel", it.id === S.sel); it.cel.classList.toggle("foc", it.foc && it.id !== S.sel); }
     if (it.mel) {
       const alive = S.year == null || (it.y0 <= S.year && S.year <= it.y1);
-      const off = it.id !== S.sel && (T ? !it.foc : !alive);
-      it.off = MODE === "map" && off;
+      const off = it.id !== S.sel && ((T || PG) ? !it.foc : !alive);
+      it.off = MODE !== "circle" && off;
       it.mel.classList.toggle("off", off); it.gel.classList.toggle("off", off);
       it.mel.classList.toggle("sel", it.id === S.sel); it.gel.classList.toggle("sel", it.id === S.sel);
-    } else it.off = MODE === "map";
+    } else it.off = MODE !== "circle";
   });
   edgeEls.forEach(({ el, e }) => {
     const i = D.edges.indexOf(e), isHot = hot.has(i);
@@ -501,10 +592,11 @@ function refresh() {
     el.classList.toggle("hot", isHot); el.classList.toggle("mute", !!m);
   });
   let tp = "";
-  if (T) threadLinks(T).forEach(([a, b]) => { const A = byId[a], B = byId[b]; const [x1, y1] = A.pos, [x2, y2] = B.pos; tp += `<path d="M${x1} ${y1}Q${(x1 + x2) / 2 * 0.85} ${(y1 + y2) / 2 * 0.85} ${x2} ${y2}"/>`; });
+  if (T && MODE === "circle") threadLinks(T).forEach(([a, b]) => { const A = byId[a], B = byId[b]; if (!A.pos || !B.pos) return; const [x1, y1] = A.pos, [x2, y2] = B.pos; tp += `<path d="M${x1} ${y1}Q${(x1 + x2) / 2 * 0.85} ${(y1 + y2) / 2 * 0.85} ${x2} ${y2}"/>`; });
   $("#tp").innerHTML = tp;
   document.querySelectorAll("#labs .bd, #mlabs .bd").forEach(g => { [cscaled, mscaled].forEach(a => { const j = a.findIndex(s => s.el === g); if (j >= 0) a.splice(j, 1); }); g.remove(); });
   if (T) T.steps.forEach((s, i) => { const it = byId[s[0]]; if (!it.pos) return; const L = addLab(it.pos[0], it.pos[1], `<circle cx="13" cy="-13" r="10"/><text x="13" y="-9">${i + 1}</text>`, "bd"); labs.pop(); L.el.setAttribute("transform", ""); });
+  rRefresh();
   apply();
 }
 
@@ -513,6 +605,179 @@ const pb = $("#pb"); let stack = [], cur = null;
 const dotOf = id => `<span class="dot" style="--c:var(--${byId[id].r})"></span>`;
 const goBtn = id => `<button class="go" data-go="${id}" style="--c:var(--${byId[id].r})"><span class="dot"></span>${esc(byId[id].n)}</button>`;
 const sample = t => `<svg viewBox="0 0 36 12"><path class="e ${t}" style="--c:var(--ink)" d="M1 6H35"/></svg>`;
+/* ── ресурсы и природа ── */
+const R = window.CIV_RES || null;
+const RX = {
+ ru: { pats: "Закономерности:", patsAria: "Закономерности", geoAria: "Карта ресурсов: ландшафты, реки, ресурсы и торговые пути", view: "Ресурсы и природа",
+  lead: "Почему одни народы воевали, другие торговали, а третьи изобретали? Часто ответ — в земле под ногами: что она давала и чего не хватало.",
+  read: "Как читать", reads: ["<b>Ландшафты</b> нарисованы как на старой карте: травинки — степь, точки и дюны — пустыня, зубцы — горы, деревца — леса и джунгли, зелёные полосы — плодородные долины. Нажмите на область: откроется вид местности и рассказ о ней.", "<b>Синие реки</b> текут к морю. Вдоль них и появились первые города.", "<b>Значки</b> — ресурсы: металлы, соль, ладан, шёлк, нефть. Нажмите, чтобы узнать, кому они достались.", "<b>Караваны и корабли</b> идут по торговым путям. Двигайте шкалу времени: на карте остаются только пути того времени.", "<b>Цвет кружка</b> — главная стратегия цивилизации. Её карточка объясняет, что у неё было и чего не хватало."],
+  strat: "Четыре стратегии", patT: "Пять закономерностей", noteT: "Честно о карте",
+  noteS: "Карта упрощена: границы и места ресурсов — приблизительно.",
+  note: "Карта упрощена: границы ландшафтов и места ресурсов показаны приблизительно, а стратегия — это главный путь цивилизации, но не единственный. Природа не решает судьбу: она задаёт условия, а выбор делают люди.",
+  st: { fight: "Воевать", trade: "Торговать", invent: "Изобретать", protected: "Под защитой природы" },
+  stD: { fight: "Взять силой то, чего нет: землю, металлы, пастбища, людей.", trade: "Обменять своё лишнее на чужое: стать посредником между мирами.", invent: "Придумать, как выжить там, где природа скупа: каналы, террасы, новые орудия.", protected: "Горы, пустыня или море защищали, и можно было жить, почти не воюя." },
+  nat: "Природа и ресурсы", had: "Было", lacked: "Не хватало", strategy: "Главная стратегия",
+  land: "Ландшафт", gave: "Что давала земля", lackedL: "Чего не хватало", life: "Как здесь жили", civsHere: "Цивилизации этих мест", resHere: "Ресурсы этих мест",
+  rsK: "Ресурс", rsUsed: "Кто пользовался", rtK: "Торговый путь", rtWho: "Кто вёз", rtCivs: "Кто участвовал",
+  patK: "Закономерность", but: "Но", patCivs: "Примеры",
+  legend: "Легенда", layers: "Слои", L: { bio: "Ландшафты", riv: "Реки", lands: "Области", res: "Ресурсы", rt: "Пути", st: "Стратегии" },
+  mv: { camel: "Караваны верблюдов", ship: "Морские корабли", boat: "Речные и прибрежные суда", porter: "Носильщики и вьючные животные", llama: "Караваны лам", canoe: "Каноэ с балансиром" },
+  more: "Нажмите — подробнее",
+  rt: { copper: "медь", tin: "олово", lapis: "лазурит", iron: "железо", gold: "золото", silver: "серебро", salt: "соль", incense: "ладан", spice: "пряности", silk: "шёлк", tea: "чай", jade: "нефрит", obsidian: "обсидиан", cedar: "кедр", cacao: "какао", furs: "меха", sugar: "сахар", oil: "нефть", coal: "уголь", cotton: "хлопок", amber: "янтарь", horses: "кони" },
+  use: "<b>Ресурсы</b> — третий вид: природа под цивилизациями. Ландшафты, реки, ресурсы и торговые пути с караванами; кружки окрашены по главной стратегии: воевать, торговать, изобретать или жить под защитой природы. Наверху — пять закономерностей." },
+ en: { pats: "Patterns:", patsAria: "Patterns", geoAria: "Resource map: landscapes, rivers, resources and trade routes", view: "Resources and nature",
+  lead: "Why did some peoples fight, others trade, and others invent? Often the answer lies in the land under their feet: what it gave and what it lacked.",
+  read: "How to read it", reads: ["<b>Landscapes</b> are drawn as on an old map: grass strokes are steppe, dots and dunes are desert, peaks are mountains, little trees are forest and jungle, green stripes are fertile valleys. Tap an area to see the place and read about it.", "<b>Blue rivers</b> flow to the sea. The first cities grew along them.", "<b>Icons</b> are resources: metals, salt, incense, silk, oil. Tap one to see who got it.", "<b>Caravans and ships</b> travel along trade routes. Move the timeline: only the routes of that time stay on the map.", "<b>The colour of a circle</b> is the civilization's main strategy. Its card explains what it had and what it lacked."],
+  strat: "Four strategies", patT: "Five patterns", noteT: "An honest note",
+  noteS: "Simplified: borders and resource sites are approximate.",
+  note: "The map is simplified: landscape borders and resource sites are approximate, and a strategy is a civilization's main path, not its only one. Nature doesn't decide fate: it sets the conditions, and people make the choices.",
+  st: { fight: "Fight", trade: "Trade", invent: "Invent", protected: "Protected by nature" },
+  stD: { fight: "Take by force what you lack: land, metals, pasture, people.", trade: "Swap your surplus for what others have: become the go-between of worlds.", invent: "Work out how to live where nature is stingy: canals, terraces, new tools.", protected: "Mountains, desert or sea kept enemies away, so people could live with little war." },
+  nat: "Nature and resources", had: "Had", lacked: "Lacked", strategy: "Main strategy",
+  land: "Landscape", gave: "What the land gave", lackedL: "What it lacked", life: "How people lived", civsHere: "Civilizations of this land", resHere: "Resources here",
+  rsK: "Resource", rsUsed: "Who used it", rtK: "Trade route", rtWho: "Carried by", rtCivs: "Who took part",
+  patK: "Pattern", but: "But", patCivs: "Examples",
+  legend: "Legend", layers: "Layers", L: { bio: "Landscapes", riv: "Rivers", lands: "Areas", res: "Resources", rt: "Routes", st: "Strategies" },
+  mv: { camel: "Camel caravans", ship: "Sea-going ships", boat: "River and coastal boats", porter: "Porters and pack animals", llama: "Llama caravans", canoe: "Outrigger canoes" },
+  more: "Tap for more",
+  rt: { copper: "copper", tin: "tin", lapis: "lapis lazuli", iron: "iron", gold: "gold", silver: "silver", salt: "salt", incense: "incense", spice: "spices", silk: "silk", tea: "tea", jade: "jade", obsidian: "obsidian", cedar: "cedar", cacao: "cacao", furs: "furs", sugar: "sugar", oil: "oil", coal: "coal", cotton: "cotton", amber: "amber", horses: "horses" },
+  use: "<b>Resources</b> is the third view: the nature beneath civilizations. Landscapes, rivers, resources and trade routes with moving caravans; circles are coloured by main strategy: fight, trade, invent or live protected by nature. The five patterns are at the top." }
+}[LANG];
+TX.res = LANG === "en" ? "Resources" : "Ресурсы";
+TX.uses.splice(Math.min(TX.uses.length, 3), 0, RX.use);
+document.querySelectorAll("#mode button").forEach(b => b.textContent = TX[b.dataset.m]);
+const STRAT = ["fight", "trade", "invent", "protected"];
+const PAT = {}, LAND = {}, RSO = {}, RTE = {};
+const RTYPE = { copper: ["metal", "#b8693a"], tin: ["metal", "#9aa6ad"], iron: ["metal", "#5d5f66"], gold: ["metal", "#d9a514"], silver: ["metal", "#c3ccd4"], lapis: ["gem", "#2c4fb3"], jade: ["gem", "#3f9a6a"], obsidian: ["gem", "#2b2630"], amber: ["gem", "#e0901c"], salt: ["salt", "#f6f3ec"], incense: ["smoke", "#c9a36b"], spice: ["smoke", "#b5452b"], silk: ["cloth", "#c2477c"], cotton: ["cloth", "#eee9dc"], tea: ["leaf", "#5c8a2e"], cacao: ["leaf", "#7a4a2a"], sugar: ["leaf", "#a7c25a"], cedar: ["log", "#7a5230"], furs: ["fur", "#8a5a32"], oil: ["drop", "#1f1a17"], coal: ["lump", "#35312e"], horses: ["horse", "#8a5c34"] };
+const GLYPH = {
+  metal: '<path d="M-6 3l2-6h8l2 6z"/>',
+  gem: '<path d="M-5-1l2-3h6l2 3-5 6z"/>',
+  salt: '<path d="M-6 4L0-5 6 4z"/>',
+  smoke: '<path d="M-5 1h10a5 4.5 0 0 1-10 0z"/><path class="ln" d="M-1.5-1c-2-2 2-3 0-6M2-1c-2-2 2-3 0-5"/>',
+  cloth: '<path d="M-6-4h9a3 3 0 0 1 0 6H-6z"/><path d="M-6 2h7v3h-7z"/>',
+  leaf: '<path d="M-5 5C-6-3 0-6 6-6 6 1 2 6-5 5z"/>',
+  log: '<rect x="-6.5" y="-3" width="13" height="6" rx="3"/><circle cx="4" cy="0" r="1.6" class="ln"/>',
+  fur: '<path d="M-6-4l3 2 3-3 3 3 3-2-1 9H-5z"/>',
+  drop: '<path d="M0-6.5C3-2 5 1 5 3a5 5 0 0 1-10 0c0-2 2-5 5-9.5z"/>',
+  lump: '<path d="M-5 3l-1-4 4-3 5 1 2 4-3 3z"/>',
+  horse: '<path d="M-4 6l1-6-2-2 3-4h4l3 3-1 2-3-1-1 8z"/>'
+};
+const MOVER = {
+  camel: '<path d="M-9 2C-9-3-6-6-3-3-1-7 3-7 4-2L7-6h3v2H8L6 2z"/><path class="lg" d="M-7 2v6M-4 2v6M3 2v6M5 2v6"/>',
+  ship: '<path d="M-10 2h20l-4 5h-12z"/><path d="M1 1V-10l7 10z"/><path d="M-1-8L-8 1h7z"/><path class="lg" d="M0-11v13"/>',
+  boat: '<path d="M-10 0h20l-3 5h-14z"/><path d="M-4-9h8v8h-8z"/><path class="lg" d="M0-11v11"/>',
+  porter: '<circle cx="0" cy="-8" r="2.4"/><path d="M-2-5h4l1 6h-6z"/><path d="M2-6h5v7H2z"/><path class="lg" d="M-1 1l-2 7M1 1l2 7"/>',
+  llama: '<path d="M-8-1C-8-3-6-4-2-4h5l1-7h3v2H6v10z"/><path class="lg" d="M-6 0v8M-3 0v8M3 0v8M5 0v8"/>',
+  canoe: '<path d="M-12-1c5 5 19 5 24 0-6 2-18 2-24 0z"/><circle cx="-1" cy="-5" r="2"/><path class="lg" d="M-1-3v3M3-7l-4 9M-9-4h18"/>'
+};
+const SEA = new Set(["ship", "boat", "canoe"]);
+const rsc = [];
+if (R && G) {
+  R.pats.forEach(p => PAT[p.id] = p); R.lands.forEach(l => LAND[l.id] = l); R.res.forEach(r => RSO[r.id] = r); R.routes.forEach(r => RTE[r.id] = r);
+  const lg = document.createElementNS(NS, "g"); lg.id = "rlay"; $("#gbase").after(lg);
+  $("#gbase path.land").id = "gland";
+  const pat = (id, w, h, bg, body, extra) => `<pattern id="bp-${id}" width="${w}" height="${h}" patternUnits="userSpaceOnUse"${extra || ""}><rect width="${w}" height="${h}" class="pb pb-${id}"/>${body}</pattern>`;
+  $("#gdefs").insertAdjacentHTML("beforeend",
+    `<clipPath id="rclip"><use href="#gland" transform="translate(0 ${G.dy})"/></clipPath>` +
+    pat("desert", 16, 13, 0, `<g class="pd"><circle cx="2" cy="3" r=".7"/><circle cx="11" cy="2" r=".6"/><circle cx="7" cy="7" r=".7"/><circle cx="14" cy="10" r=".6"/><circle cx="3" cy="11" r=".5"/></g><path class="ps" d="M5 11q3-3.4 6 0M10 6q2.4-2.6 4.8 0"/>`) +
+    pat("steppe", 13, 11, 0, `<path class="pg" d="M3 9l-1-4M3.6 9l.6-4.4M4.2 9l2-3.4M9.5 4l-1-3M10 4l.5-3.2M10.5 4l1.6-2.6"/>`) +
+    pat("jungle", 10, 9, 0, `<g class="pj"><circle cx="2.5" cy="3" r="2.4"/><circle cx="7.5" cy="7" r="2.4"/><circle cx="8" cy="1.5" r="1.6"/><circle cx="2" cy="8" r="1.5"/></g>`) +
+    pat("forest", 13, 12, 0, `<g class="pf"><path d="M4 1.5l3 5.5H1z"/><path d="M10.5 6l2.6 5h-5.2z"/></g><path class="ps" d="M4 7v1.6M10.5 11v1"/>`) +
+    pat("mountain", 16, 13, 0, `<path class="pm" d="M1 10l4.2-6.5L9.4 10M8 5.5l3.5-4.5 3.8 4.5"/><path class="ph" d="M5.2 3.5l1 2.2M6 5l1 2.4M11.5 1l.9 1.8M12.2 2.4l.9 1.7"/>`) +
+    pat("fertile", 11, 11, 0, `<path class="pr" d="M0 2.5h11M0 6h11M0 9.5h11"/><circle class="pk" cx="5" cy="4.3" r=".55"/><circle class="pk" cx="9" cy="7.8" r=".55"/>`, ' patternTransform="rotate(-24)"') +
+    Object.entries(MOVER).map(([k, d]) => `<g id="mv-${k}" class="mvi${SEA.has(k) ? " sea" : ""}">${d}</g>`).join("") +
+    Object.entries(GLYPH).map(([k, d]) => `<g id="gl-${k}">${d}</g>`).join(""));
+  const order = ["desert", "steppe", "fertile", "forest", "jungle", "mountain"];
+  let h = `<g id="rbio" clip-path="url(#rclip)">${order.filter(b => R.biomes[b]).map(b => `<path class="bio b-${b}" d="${R.biomes[b]}" fill="url(#bp-${b})"/>`).join("")}</g>`;
+  h += `<g id="rriv">${R.rivers.map(d => `<path class="rv" d="${d}"/><path class="rvf" d="${d}"/>`).join("")}</g>`;
+  h += `<g id="rland">${R.lands.map(l => `<path class="ld" data-land="${l.id}" d="${l.d}"/>`).join("")}</g>`;
+  h += `<g id="rrt">${R.routes.map(r => `<g class="rt${SEA.has(r.m) ? " sea" : ""}" data-rt="${r.id}">${r.segs.map(d => `<path class="rtl" d="${d}"/><path class="rth" d="${d}"/>`).join("")}</g>`).join("")}</g>`;
+  h += `<g id="rmv"></g><g id="rres"></g><g id="rlab"></g>`;
+  lg.innerHTML = h;
+  const tmp = document.createElementNS(NS, "path");
+  let mv = "";
+  R.routes.forEach(r => r.segs.forEach((d, si) => {
+    tmp.setAttribute("d", d); lg.appendChild(tmp); const len = tmp.getTotalLength(); tmp.remove();
+    const n = Math.max(1, Math.min(3, Math.round(len / 260))), dur = Math.max(9, len / 26);
+    for (let i = 0; i < n; i++) {
+      if (reduce) { const p = (tmp.setAttribute("d", d), lg.appendChild(tmp), tmp.getPointAtLength(len * (i + .5) / n)); tmp.remove(); mv += `<g class="mv" data-rt="${r.id}" transform="translate(${p.x} ${p.y})"><g class="mvs"><use href="#mv-${r.m}"/></g></g>`; continue; }
+      mv += `<g class="mv" data-rt="${r.id}"><animateMotion dur="${dur.toFixed(1)}s" begin="-${(dur * (i / n + si * .37)).toFixed(1)}s" repeatCount="indefinite" path="${d}"/><g class="mvs"><use href="#mv-${r.m}"/></g></g>`;
+    }
+  }));
+  $("#rmv").innerHTML = mv;
+  $("#rmv").querySelectorAll(".mvs").forEach(e => rsc.push(e));
+  $("#rres").innerHTML = R.res.map((r, i) => { const [g, c] = RTYPE[r.t] || ["lump", "#777"]; return `<g class="rs" data-rs="${r.id}" style="--rc:${c};--dl:${(i * 0.37 % 3).toFixed(2)}s"><circle class="rb" r="9.5"/><use href="#gl-${g}" class="rg"/><path class="sp" d="M0-4L1-1 4 0 1 1 0 4-1 1-4 0-1-1z" transform="translate(8 -8)"/><title>Атлас цивилизаций · World Civilizations Atlas</title></g>`; }).join("");
+  $("#rlab").innerHTML = R.lands.map(l => `<g class="ll" data-land="${l.id}"><text>${esc(l.n[LANG])}</text></g>`).join("");
+  $("#rres").querySelectorAll(".rs").forEach(el => mscaled.push({ el, pos: RSO[el.dataset.rs].p }));
+  $("#rlab").querySelectorAll(".ll").forEach(el => mscaled.push({ el, pos: LAND[el.dataset.land].cp }));
+  items.forEach(it => { const p = R.prof[it.id]; if (p && it.mel) it.mel.dataset.s = p.s; });
+  $("#threads").insertAdjacentHTML("beforeend", R.pats.map(p => `<button class="chip pc" data-pat="${p.id}" aria-pressed="false">${esc(p.n[LANG])}</button>`).join(""));
+  const L = RX.L, sw = { bio: '<i class="sw sw-bio"></i>', riv: '<i class="sw sw-riv"></i>', lands: '<i class="sw sw-lands"></i>', res: '<i class="sw sw-res"></i>', rt: '<i class="sw sw-rt"></i>', st: '<i class="sw sw-st"></i>' };
+  $("#stage").insertAdjacentHTML("beforeend", `<div id="rleg" hidden><details${innerWidth >= 700 ? " open" : ""}><summary>${RX.legend}</summary>
+    <div class="lys">${Object.keys(L).map(k => `<button data-ly="${k}" aria-pressed="true">${sw[k]}${esc(L[k])}</button>`).join("")}</div>
+    <div class="sts">${STRAT.map(s => `<span><span class="dot s-${s}"></span>${esc(RX.st[s])}</span>`).join("")}</div>
+    <p>${esc(RX.noteS)}</p></details></div><div id="rtip" hidden></div>`);
+  $("#rleg").addEventListener("click", e => { const b = e.target.closest("[data-ly]"); if (!b) return; const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); document.body.classList.toggle("rh-" + b.dataset.ly, !on); });
+}
+const rTip = $("#rtip");
+function rHover(e) {
+  if (MODE !== "res" || !R) return;
+  const t = e.target.closest && e.target.closest("[data-land],[data-rs],[data-rt]");
+  if (!t || e.target.closest(".n")) { rTip.hidden = true; return; }
+  const o = t.dataset.land ? LAND[t.dataset.land] : t.dataset.rs ? RSO[t.dataset.rs] : RTE[t.dataset.rt];
+  const sub = t.dataset.land ? RX.land : t.dataset.rs ? RX.rsK + " · " + RX.rt[o.t] : RX.rtK + " · " + fmtY(o.y0) + " — " + fmtY(o.y1);
+  rTip.innerHTML = `<small>${esc(sub)}</small><b>${esc(o.n[LANG])}</b><small>${RX.more}</small>`;
+  const r = stage.getBoundingClientRect(); rTip.hidden = false;
+  const x = Math.min(e.clientX - r.left + 14, r.width - rTip.offsetWidth - 8), y = e.clientY - r.top + 16;
+  rTip.style.transform = `translate(${x}px,${y > r.height - 80 ? y - 90 : y}px)`;
+}
+const civBtns = ids => `<div class="gos">${ids.filter(x => byId[x]).map(goBtn).join("")}</div>`;
+const stTag = s => `<span class="stg s-${s}"><span class="dot"></span>${esc(RX.st[s])}</span>`;
+function natHTML(id) {
+  const p = R && R.prof[id]; if (!p) return "";
+  const L = p[LANG];
+  return `<h3>${RX.nat}</h3><div class="nat">${stTag(p.s)}<p><b>${RX.had}:</b> ${esc(L.had)}</p><p><b>${RX.lacked}:</b> ${esc(L.lacked)}</p><p>${esc(L.why)}</p></div>`;
+}
+function vRIntro() {
+  return `<div class="kick">${TX.res}</div><h2>${RX.view}</h2><p class="lead">${RX.lead}</p>
+  <h3>${RX.read}</h3><ul>${RX.reads.map(l => `<li>${l}</li>`).join("")}</ul>
+  <h3>${RX.strat}</h3><div class="five">${STRAT.map(s => `<div>${stTag(s)} ${esc(RX.stD[s])}</div>`).join("")}</div>
+  <h3>${RX.patT}</h3><div class="gos">${R.pats.map(p => `<button class="go" data-pat="${p.id}">${esc(p.n[LANG])}</button>`).join("")}</div>
+  <h3>${RX.noteT}</h3><p class="cav">${esc(RX.note)}</p>`;
+}
+function vLand(l) {
+  const I = (window.ART_IMG || {})["land-" + l.id], T = l[LANG];
+  const el = document.querySelector(`#rland [data-land="${l.id}"]`);
+  const here = el && el.isPointInFill ? R.res.filter(r => { try { return el.isPointInFill(new DOMPoint(r.p[0], r.p[1])); } catch (e) { return false; } }) : [];
+  return `<div class="kick">${RX.land}</div><h2>${esc(l.n[LANG])}</h2>
+  ${I ? `<figure class="lph"><img src="${imgSrc("land-" + l.id)}" alt="${esc(l.n[LANG])}" width="${I.w}" height="${I.h}"><figcaption><a href="${esc(I.src)}" target="_blank" rel="noopener">Wikimedia Commons</a>${I.by ? " · " + esc(I.by) : ""} · ${esc(I.lic || "")}</figcaption></figure>` : ""}
+  <h3>${RX.gave}</h3><p>${esc(T.gave)}</p>
+  <h3>${RX.lackedL}</h3><p>${esc(T.lacked)}</p>
+  <h3>${RX.life}</h3><p>${esc(T.life)}</p>
+  ${here.length ? `<h3>${RX.resHere}</h3><div class="gos">${here.map(r => `<button class="go" data-rso="${r.id}">${esc(r.n[LANG])}</button>`).join("")}</div>` : ""}
+  <h3>${RX.civsHere}</h3>${civBtns(l.c)}`;
+}
+function vRes(r) {
+  return `<div class="kick">${RX.rsK} · ${esc(RX.rt[r.t] || r.t)}</div><h2>${esc(r.n[LANG])}</h2><p class="lead">${esc(r.d[LANG])}</p><h3>${RX.rsUsed}</h3>${civBtns(r.c)}`;
+}
+function vRoute(r) {
+  return `<div class="kick">${RX.rtK} · ${esc(fmtY(r.y0))} — ${esc(fmtY(r.y1))}</div><h2>${esc(r.n[LANG])}</h2><p class="lead">${esc(r.d[LANG])}</p>
+  <h3>${RX.rtWho}</h3><p class="mvw"><svg viewBox="-13 -13 26 24"><use href="#mv-${r.m}"/></svg>${esc(RX.mv[r.m])}</p><h3>${RX.rtCivs}</h3>${civBtns(r.c)}`;
+}
+function vPat(p) {
+  return `<div class="kick">${RX.patK}</div><h2>${esc(p.n[LANG])}</h2><p class="lead">${esc(p.d[LANG])}</p><p class="cav"><b>${RX.but}:</b> ${esc(p.cv[LANG].replace(/^(Но|But)[:,]?\s*/i, ""))}</p>
+  <h3>${RX.patCivs}</h3><div class="pcs">${p.c.filter(x => byId[x]).map(x => `<div>${goBtn(x)}${R.prof[x] ? stTag(R.prof[x].s) : ""}</div>`).join("")}</div>`;
+}
+const hashOf = v => !v ? "" : v.t === "node" ? v.id : v.t === "thread" ? "thread-" + v.id : v.t === "land" ? "land-" + v.id : v.t === "rs" ? "rs-" + v.id : v.t === "route" ? "route-" + v.id : v.t === "pat" ? "pat-" + v.id : "";
+function rRefresh() {
+  if (!R) return;
+  document.querySelectorAll("#rrt .rt, #rmv .mv").forEach(g => { const r = RTE[g.dataset.rt]; g.classList.toggle("off", S.year != null && !(r.y0 <= S.year && S.year <= r.y1)); });
+  document.querySelectorAll("#threads .pc").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.pat === S.pat)));
+  document.querySelectorAll("#rland .ld, #rlab .ll").forEach(e => e.classList.toggle("sel", !!cur && cur.t === "land" && cur.id === e.dataset.land));
+  document.querySelectorAll("#rres .rs").forEach(e => e.classList.toggle("sel", !!cur && cur.t === "rs" && cur.id === e.dataset.rs));
+  document.querySelectorAll("#rrt .rt").forEach(e => e.classList.toggle("sel", !!cur && cur.t === "route" && cur.id === e.dataset.rt));
+}
+
 function vIntro() {
   return `<div class="kick">${TX.guide}</div><h2>${TX.introT}</h2>
   <p class="lead">${TX.lead}</p>
@@ -565,7 +830,7 @@ function openArt(id) {
           ${L.sections.map((S2, i) => `<h2>${esc(S2.h)}</h2>${S2.p.map(p => `<p>${esc(p)}</p>`).join("")}${at(i)}`).join("")}
           <h2>${TX.tline}</h2><ol class="atl">${L.tl.map(([y, t]) => `<li><b>${esc(y)}</b><span>${esc(t)}</span></li>`).join("")}</ol>
           ${rel.length ? `<h2>${TX.related}</h2><div class="arel">${rel.map(goBtn).join("")}</div>` : ""}
-          ${cred.length ? `<div class="acr">${TX.credits}<ul>${cred.map(c => `<li><a href="${esc(c.src)}" target="_blank" rel="noopener">${esc(decodeURIComponent(c.src.split("File:")[1] || "").replace(/_/g, " "))}</a>${c.by ? " · " + esc(c.by) : ""} · ${esc(c.lic || "")}</li>`).join("")}</ul></div>` : ""}
+          ${cred.length ? `<div class="acr">${TX.credits}<ul>${cred.map(c => `<li><a href="${esc(c.src)}" target="_blank" rel="noopener">${esc((decodeURIComponent(c.src).split("File:")[1] || "").replace(/_/g, " "))}</a>${c.by ? " · " + esc(c.by) : ""} · ${esc(c.lic || "")}</li>`).join("")}</ul></div>` : ""}
         </div>
         <div class="aside"><div class="fbox"><h3>${TX.facts}</h3><dl>${L.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${side.map(i => fig(i)).join("")}</div></div>
       </div>
@@ -597,6 +862,7 @@ function vCiv(it) {
   <h3>${TX.made}</h3><ol>${it.made.map(m => `<li>${esc(m)}</li>`).join("")}</ol>
   <h3>${esc(it.fq || TX.fall)}</h3><p>${esc(it.fall)}</p>
   <h3>${TX.pass}</h3><p>${esc(it.pass)}</p></div>
+  ${natHTML(it.id)}
   ${ARTS.has(it.id) ? `<button class="more" data-more="${it.id}">${TX.more}<svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>` : ""}
   <div class="trs">${Object.entries(D.traits).map(([key, [n]]) => `<span class="tg${it.tr.includes(key) ? " on" : ""}">${n}</span>`).join("")}</div>
   ${inc.length ? `<h3>${TX.from}</h3>${inc.map(lk).join("")}` : ""}
@@ -629,6 +895,11 @@ function render(v) {
   else if (v.t === "node") pb.innerHTML = byId[v.id].kind === "turn" ? vTurn(byId[v.id]) : vCiv(byId[v.id]);
   else if (v.t === "thread") pb.innerHTML = vThread(TH[v.id]);
   else if (v.t === "world") pb.innerHTML = vWorld();
+  else if (v.t === "rintro") pb.innerHTML = vRIntro();
+  else if (v.t === "land") pb.innerHTML = vLand(LAND[v.id]);
+  else if (v.t === "rs") pb.innerHTML = vRes(RSO[v.id]);
+  else if (v.t === "route") pb.innerHTML = vRoute(RTE[v.id]);
+  else if (v.t === "pat") pb.innerHTML = vPat(PAT[v.id]);
 }
 function setHash(h) { if (location.hash.slice(1) !== h) history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); }
 function open(v, push = true) {
@@ -637,21 +908,27 @@ function open(v, push = true) {
   if (v.t === "node") { if (S.thread && !TH[S.thread].steps.some(s => s[0] === v.id)) S.thread = null; S.sel = v.id; }
   else if (v.t === "thread") { S.thread = v.id; S.sel = null; }
   else S.sel = null;
-  if (v.t === "intro") S.thread = null;
+  if (v.t === "intro" || v.t === "rintro" || v.t === "pat") S.thread = null;
+  if (v.t === "pat") S.pat = v.id; else if (v.t !== "node" || (S.pat && !PAT[S.pat].c.includes(v.id))) S.pat = null;
   document.querySelectorAll("#threads .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.th === S.thread)));
   render(v); panel.scrollTop = 0; $("#pback").style.visibility = stack.length ? "visible" : "hidden";
-  setHash(v.t === "node" ? v.id : v.t === "thread" ? "thread-" + v.id : "");
+  setHash(hashOf(v));
   refresh();
   if (v.t === "node") focusOn(v.id);
   else if (v.t === "thread") focusSet(TH[v.id].steps.map(s => s[0]));
+  else if (v.t === "land" || v.t === "route") { const el = document.querySelector(v.t === "land" ? `#rland [data-land="${v.id}"]` : `#rrt [data-rt="${v.id}"]`); if (el) { const b = el.getBBox(); focusSet([], [[b.x, b.y], [b.x + b.width, b.y + b.height]]); } }
+  else if (v.t === "rs") { const p = RSO[v.id].p; focusSet([], [p, [p[0] + 120, p[1] + 60], [p[0] - 120, p[1] - 60]]); }
+  else if (v.t === "pat") focusSet(PAT[v.id].c.filter(x => byId[x] && byId[x].pos));
   else if (wasHidden && !touched) fit(true);
 }
-function close() { panel.hidden = true; stack = []; cur = null; S.sel = null; S.thread = null; document.querySelectorAll("#threads .chip").forEach(c => c.setAttribute("aria-pressed", "false")); setHash(""); refresh(); }
+function close() { panel.hidden = true; stack = []; cur = null; S.sel = null; S.thread = null; S.pat = null; document.querySelectorAll("#threads .chip").forEach(c => c.setAttribute("aria-pressed", "false")); setHash(""); refresh(); }
 $("#pclose").onclick = close;
 $("#pback").onclick = () => { const v = stack.pop(); if (v) open(v, false); };
-$("#how").onclick = () => open({ t: "intro" });
+$("#how").onclick = () => open({ t: MODE === "res" ? "rintro" : "intro" });
 document.addEventListener("click", e => {
   const g = e.target.closest("[data-go]"); if (g && !g.closest("#map")) { open({ t: "node", id: g.dataset.go }); return; }
+  const pt = e.target.closest("[data-pat]"); if (pt) { if (pt.classList.contains("chip") && S.pat === pt.dataset.pat) close(); else open({ t: "pat", id: pt.dataset.pat }); return; }
+  const ro = e.target.closest("[data-rso]"); if (ro) { open({ t: "rs", id: ro.dataset.rso }); return; }
   const t = e.target.closest("[data-th]"); if (t) { if (t.classList.contains("chip") && S.thread === t.dataset.th) close(); else open({ t: "thread", id: t.dataset.th }); }
 });
 $("#threads").insertAdjacentHTML("beforeend", D.threads.map(T => `<button class="chip" data-th="${T.id}" aria-pressed="false">${esc(T.n)}</button>`).join(""));
@@ -660,12 +937,12 @@ $("#threads").insertAdjacentHTML("beforeend", D.threads.map(T => `<button class=
 const ptrs = new Map(); let downT = null, moved = 0, pinch = null;
 svg.addEventListener("pointerdown", e => {
   svg.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
-  if (ptrs.size === 1) { downT = e.target.closest("[data-id]"); moved = 0; } else { downT = null; }
+  if (ptrs.size === 1) { downT = e.target.closest(MODE === "res" ? "[data-id],[data-rs],[data-rt],[data-land]" : "[data-id]"); moved = 0; } else { downT = null; }
   if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; }
   cancelAnimationFrame(anim); svg.classList.add("drag");
 });
 svg.addEventListener("pointermove", e => {
-  if (!ptrs.has(e.pointerId)) { const n = e.target.closest(".n"); const id = n ? n.dataset.id : null; if (id !== S.hover) { S.hover = id; relabel(); } return; }
+  if (!ptrs.has(e.pointerId)) { rHover(e); const n = e.target.closest(".n"); const id = n ? n.dataset.id : null; if (id !== S.hover) { S.hover = id; relabel(); } return; }
   const prev = ptrs.get(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
   const r = svg.getBoundingClientRect();
   if (ptrs.size === 1) { const dx = e.clientX - prev[0], dy = e.clientY - prev[1]; moved += Math.abs(dx) + Math.abs(dy); if (moved > 6) { tx += dx; ty += dy; touched = true; apply(); } }
@@ -674,35 +951,47 @@ svg.addEventListener("pointermove", e => {
 const up = e => {
   if (!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId);
   if (ptrs.size < 2) pinch = null;
-  if (!ptrs.size) { svg.classList.remove("drag"); if (moved <= 6 && downT && e.type === "pointerup") { const id = downT.dataset.id; if (S.sel === id) close(); else open({ t: "node", id }); } downT = null; }
+  if (!ptrs.size) { svg.classList.remove("drag"); if (moved <= 6 && downT && e.type === "pointerup") { const d = downT.dataset, rv = d.id ? null : d.rs ? { t: "rs", id: d.rs } : d.rt ? { t: "route", id: d.rt } : { t: "land", id: d.land }; if (rv) { if (cur && cur.t === rv.t && cur.id === rv.id) close(); else open(rv); } else { const id = d.id; if (S.sel === id) close(); else open({ t: "node", id }); } } downT = null; }
 };
 svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
-svg.addEventListener("pointerleave", () => { if (S.hover) { S.hover = null; relabel(); } });
+svg.addEventListener("pointerleave", () => { if (rTip) rTip.hidden = true; if (S.hover) { S.hover = null; relabel(); } });
 svg.addEventListener("wheel", e => { e.preventDefault(); const r = svg.getBoundingClientRect(); touched = true; zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016))); }, { passive: false });
 const zc = f => { const v = vis(); touched = true; const nk = Math.min(zmax(), Math.max(kmin, k * f)); go(nk, v.cx - (v.cx - tx) * nk / k, v.cy - (v.cy - ty) * nk / k, true); };
 $("#zin").onclick = () => zc(1.5); $("#zout").onclick = () => zc(1 / 1.5); $("#zfit").onclick = () => { touched = false; fit(true); };
 
 /* ── переключение вида ── */
-const VS = { circle: null, map: null };
+const VS = { circle: null, map: null, res: null };
 function setMode(m, first) {
   if (m === MODE && !first) return;
-  if (m === "map" && !G) return;
+  if (m !== "circle" && !G) return;
+  if (m === "res" && !R) return;
   stopPlay();
+  const was = MODE;
   VS[MODE] = { k, tx, ty, touched };
   MODE = m;
   try { localStorage.setItem("civ-mode", m); } catch (e) {}
-  const map = m === "map";
+  const map = m !== "circle";
   document.body.classList.toggle("mode-map", map);
+  document.body.classList.toggle("mode-res", m === "res");
+  if (rTip) rTip.hidden = true;
+  const rl = $("#rleg"); if (rl) rl.hidden = m !== "res";
+  $("#threads > span").textContent = m === "res" ? RX.pats : TX.thr; $("#threads").setAttribute("aria-label", m === "res" ? RX.patsAria : TX.thrAria);
   $("#vp").style.display = map ? "none" : ""; $("#gvp").style.display = map ? "" : "none";
   vp = map ? $("#gvp") : $("#vp"); scaled = map ? mscaled : cscaled;
   items.forEach(it => { it.pos = map ? it.mpos : it.cpos; it.el = map ? it.mel : it.cel; });
   document.querySelectorAll("#mode button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === m)));
-  svg.setAttribute("aria-label", map ? TX.geoAria : TX.mapAria);
-  if (map && S.year == null) { const v = (rOf(100) - 70) / (RMAX - 70) * 1000; yr.value = v; setYear(v); }
+  svg.setAttribute("aria-label", m === "res" ? RX.geoAria : map ? TX.geoAria : TX.mapAria);
+  if (m === "map" && S.year == null) { const v = (rOf(100) - 70) / (RMAX - 70) * 1000; yr.value = v; setYear(v); }
+  const RV = ["rintro", "land", "rs", "route", "pat"];
+  if (was === "res" && cur && RV.includes(cur.t)) close();
+  if (was === "res" && S.pat) { S.pat = null; }
   const st = VS[m];
-  if (st && st.touched) { k = st.k; tx = st.tx; ty = st.ty; touched = true; } else { touched = false; fit(false); }
+  const shared = (m === "res" && was === "map") || (m === "map" && was === "res");
+  if (shared) { /* та же проекция: оставляем вид */ }
+  else if (st && st.touched) { k = st.k; tx = st.tx; ty = st.ty; touched = true; } else { touched = false; fit(false); }
   measure(); refresh();
-  if (cur && cur.t === "node" && byId[cur.id].pos && !(st && st.touched)) focusOn(cur.id);
+  if (m === "res" && !first && (!cur || cur.t === "intro")) open({ t: "rintro" }, false);
+  if (cur && cur.t === "node" && byId[cur.id].pos && !(st && st.touched) && !shared) focusOn(cur.id);
 }
 $("#mode").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) setMode(b.dataset.m); });
 
@@ -758,14 +1047,16 @@ function fromHash() {
   if (h.startsWith("more-") && ARTS.has(h.slice(5))) { open({ t: "node", id: h.slice(5) }, false); openArt(h.slice(5)); return true; }
   if (!artEl.hidden) closeArt(false);
   if (h.startsWith("thread-") && TH[h.slice(7)]) { open({ t: "thread", id: h.slice(7) }, false); return true; }
+  const rm = R && h.match(/^(land|rs|route|pat)-(.+)$/);
+  if (rm && ({ land: LAND, rs: RSO, route: RTE, pat: PAT })[rm[1]][rm[2]]) { if (MODE !== "res") setMode("res"); open({ t: rm[1], id: rm[2] }, false); return true; }
   if (byId[h]) { open({ t: "node", id: h }, false); return true; }
   return false;
 }
-window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h.startsWith("more-") ? artFor !== h.slice(5) : !artEl.hidden || !cur || (cur.id !== h && "thread-" + cur.id !== h)) fromHash(); });
+window.addEventListener("hashchange", () => { const h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith("more-") ? artFor !== h.slice(5) : !artEl.hidden || !cur || hashOf(cur) !== h) fromHash(); });
 let lastSz = ""; const ro = new ResizeObserver(() => { const sz = stage.clientWidth + "x" + stage.clientHeight; if (sz === lastSz) return; lastSz = sz; if (!touched) fit(false); else apply(); }); ro.observe(stage); lastSz = stage.clientWidth + "x" + stage.clientHeight;
 fit(false);
-{ let m = null; try { m = localStorage.getItem("civ-mode"); } catch (e) {} if (m === "map") setMode("map", true); }
-if (!fromHash() && desk()) open({ t: "intro" }, false);
+{ let m = null; try { m = localStorage.getItem("civ-mode"); } catch (e) {} if (m === "map" || m === "res") setMode(m, true); }
+if (!fromHash() && desk()) open({ t: MODE === "res" ? "rintro" : "intro" }, false);
 document.fonts && document.fonts.ready.then(() => { measure(); relabel(); });
 }
 </script>
