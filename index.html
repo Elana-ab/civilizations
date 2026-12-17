@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Атлас цивилизаций · World Civilizations Atlas</title>
+<meta name="claude:search" content="Интерактивная карта цивилизаций мира от неолита до наших дней в виде радиальной ментальной карты. Расстояние от центра — время, сектор — регион; можно открыть карточку любой цивилизации, включить нити идей и двигать шкалу времени. Оформлена как пергамент и чернила. Есть переключатель русского и английского языков (Russian / English). Похоже на mind map, хронологическое древо и исторический атлас. Есть и вид настоящей карты мира: по шкале времени видно, где была каждая цивилизация в выбранный год. У ряда цивилизаций есть энциклопедическая статья с фотографиями.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ece0c4,#14100c);--paper:light-dark(#f8f0dd,#1e1813);--b0:light-dark(#f3e9d1,#1a1511);--b1:light-dark(#efe3c7,#1d1814);
+--ink:light-dark(#2a2017,#efe3cc);--mute:light-dark(#6c5a44,#ab9a82);--line:light-dark(#cbb58d,#4a3e30);--acc:light-dark(#8e1f2f,#f08494);
+--eu:light-dark(#2f4f8f,#93acea);--af:light-dark(#5b7f2b,#a8c873);--me:light-dark(#9c7310,#ddb85a);--sa:light-dark(#c4600f,#f1a35e);
+--oc:light-dark(#18829d,#6fc8de);--ea:light-dark(#b0232d,#f07f85);--st:light-dark(#76599f,#bca5e0);--am:light-dark(#157a60,#63caa8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+header{display:flex;align-items:center;gap:16px;padding:10px max(16px,2vw);background:var(--paper);border-bottom:1px solid var(--line)}
+h1{font:700 32px/1.05 "Cormorant Garamond",Georgia,serif;margin:0}
+.brand p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.search{position:relative;margin-left:auto;width:min(320px,42vw)}
+#q{width:100%;font:16px Inter,system-ui,sans-serif;padding:0 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#res{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:30;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgb(0 0 0/.18);overflow:hidden}
+#res button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;border:0;background:none;text-align:left;cursor:pointer}
+#res button:hover,#res button.on{background:var(--bg)}
+#res small{margin-left:auto;color:var(--mute);font-size:13px}
+.btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+nav{display:flex;gap:8px;align-items:center;padding:8px max(16px,2vw);overflow-x:auto;background:var(--paper);border-bottom:1px solid var(--line);scrollbar-width:thin}
+nav>span{color:var(--mute);font-size:14px;flex:none}
+.chip{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer;font-size:14px}
+.chip:hover{border-color:var(--acc)}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+main{position:relative;overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;display:block}
+#map.drag{cursor:grabbing}
+.disk{fill:var(--paper)}
+.band{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.b0{fill:var(--b0)}.b1{fill:var(--b1)}
+.core{fill:var(--paper);stroke:var(--line);vector-effect:non-scaling-stroke}
+.sep{stroke:var(--line);stroke-width:1;stroke-dasharray:2 5;vector-effect:non-scaling-stroke}
+.arc{fill:none;stroke:var(--c);stroke-width:5;vector-effect:non-scaling-stroke;stroke-linecap:round;opacity:.85}
+.gring{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:1 6;stroke-linecap:round;vector-effect:non-scaling-stroke;cursor:pointer;pointer-events:stroke}
+.lab text{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.rl text{font:700 22px "Cormorant Garamond",Georgia,serif;fill:var(--c);text-anchor:middle}
+.el text{text-anchor:middle}
+.el .t1{font:italic 700 17px "Cormorant Garamond",Georgia,serif;fill:var(--ink)}
+.el .t2{font:500 12px Inter,system-ui,sans-serif;fill:var(--mute)}
+.e{fill:none;stroke-width:1.3;vector-effect:non-scaling-stroke;opacity:.3;transition:opacity .2s}
+.e.h{stroke:var(--c)}
+.e.c{stroke:var(--acc);stroke-dasharray:7 5}
+.e.t{stroke:var(--mute);stroke-dasharray:1 5;stroke-linecap:round;stroke-width:2}
+.e.i{stroke:var(--mute);stroke-dasharray:10 4 2 4}
+.e.g{opacity:0}
+.e.hot{opacity:1;stroke-width:2.4}
+.e.mute{opacity:.05}
+.e.g.mute{opacity:0}
+#tp path{fill:none;stroke:var(--acc);stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.9}
+.bd circle{fill:var(--acc)}
+.bd text{fill:var(--paper);font:600 11px Inter,system-ui,sans-serif;text-anchor:middle}
+.tr circle{fill:none;stroke:var(--acc);stroke-width:2;vector-effect:non-scaling-stroke}
+.tl rect{fill:var(--acc)}
+.tl text,.bd text{stroke:none}
+.tl text{fill:var(--paper);font:600 13px Inter,system-ui,sans-serif;text-anchor:middle}
+.n{cursor:pointer;transition:opacity .2s}
+.n .hit{fill:transparent}
+.n .dotc{fill:var(--c);stroke:var(--paper);stroke-width:2}
+.n.turn .dotc{fill:var(--paper);stroke:var(--acc);stroke-width:2.5}
+.n.center .dotc{fill:var(--acc);stroke:var(--paper);stroke-width:3}
+.n.glob .dotc{fill:var(--ink)}
+.n text{font:700 15px "Cormorant Garamond",Georgia,serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.n.turn text{font-style:italic;fill:var(--acc)}
+.n .halo{fill:none;stroke:var(--ink);stroke-width:2;opacity:0}
+.n.sel .halo{opacity:1}
+.n.foc .dotc,.n.sel .dotc{stroke:var(--ink)}
+.n:hover text,.n.sel text{text-decoration:underline;text-decoration-thickness:1px}
+.n.dim{opacity:.16}
+.n.nolab text{display:none}
+.zoom{position:absolute;left:16px;bottom:16px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);cursor:pointer;display:grid;place-items:center}
+.zoom svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round}
+aside{position:absolute;top:0;right:0;bottom:0;width:410px;background:var(--paper);border-left:1px solid var(--line);overflow-y:auto;overscroll-behavior:contain;box-shadow:-12px 0 32px rgb(0 0 0/.07);z-index:10}
+aside[hidden]{display:none}
+.ptools{position:sticky;top:0;display:flex;justify-content:space-between;padding:8px 10px;background:var(--paper);z-index:2}
+.ptools button{width:44px;height:44px;border:0;border-radius:10px;background:none;cursor:pointer;display:grid;place-items:center}
+.ptools button:hover{background:var(--bg)}
+.ptools svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round}
+#pb{padding:0 26px 36px}
+.kick{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;color:var(--mute);font-size:14px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c,var(--acc));flex:none}
+aside h2{font:700 38px/1.05 "Cormorant Garamond",Georgia,serif;margin:8px 0 4px}
+.dates{color:var(--mute);font-size:15px}
+.hook{font:italic 600 22px/1.3 "Cormorant Garamond",Georgia,serif;margin:18px 0 8px}
+aside h3{font:600 14px/1.3 Inter,system-ui,sans-serif;color:var(--c,var(--acc));margin:22px 0 6px}
+aside h4{font:500 13px Inter,system-ui,sans-serif;color:var(--mute);margin:14px 0 2px}
+aside p{margin:0 0 8px}
+aside ol,aside ul{margin:0;padding-left:22px}
+aside li{margin:0 0 6px}
+.trs{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.tg{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.tg.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.lk{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:9px 0;cursor:pointer;min-height:44px}
+.lk:hover b{text-decoration:underline}
+.lk svg{grid-row:span 2;width:30px;height:10px;overflow:visible}
+.lk svg .e{opacity:1}
+.lk b{font-weight:600;display:flex;gap:8px;align-items:center}
+.lk small{grid-column:2;color:var(--mute);font-size:13px;line-height:1.35}
+.gos{display:flex;flex-wrap:wrap;gap:6px}
+.go{display:inline-flex;gap:8px;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer;font-size:14px}
+.go:hover{border-color:var(--ink)}
+.steps{list-style:none;padding:0;margin:12px 0 0;counter-reset:s}
+.steps li{margin:0}
+.steps button{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;cursor:pointer}
+.steps .num{grid-row:span 2;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--paper);display:grid;place-items:center;font-size:12px;font-weight:600}
+.steps .br .num{background:none;border:2px solid var(--acc);color:var(--acc)}
+.steps b{font-weight:600;display:flex;gap:8px;align-items:center}
+.steps small{color:var(--mute);font-size:14px;line-height:1.4}
+.legend{display:grid;gap:8px;margin:10px 0}
+.legend div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.legend svg{width:36px;height:12px;overflow:visible}
+.legend svg .e{opacity:1}
+.regs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.regs span{display:inline-flex;gap:6px;align-items:center}
+.five{display:grid;gap:8px;margin-top:8px}
+.five div{font-size:15px}
+.five b{font-weight:600}
+.start{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lead{font-size:17px}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px max(16px,2vw);background:var(--paper);border-top:1px solid var(--line)}
+#play{width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);display:grid;place-items:center;cursor:pointer;flex:none}
+#play svg{width:16px;height:16px;fill:var(--paper)}
+#yr{flex:1 1 260px;height:44px;accent-color:var(--acc);cursor:pointer}
+.ylab{display:flex;flex-direction:column;min-width:150px;line-height:1.2}
+.ylab b{font:700 21px "Cormorant Garamond",Georgia,serif}
+.ylab span{color:var(--mute);font-size:13px}
+.fbtn{display:flex;gap:8px}
+@media(max-width:899px){
+ .seg button{padding:0 10px}
+ aside{top:auto;left:0;width:auto;height:56%;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -12px 32px rgb(0 0 0/.12)}
+ #pb{padding:0 18px 28px}
+ aside h2{font-size:32px}
+}
+@media(max-width:640px){
+ header{flex-wrap:wrap;gap:8px}
+ h1{font-size:26px}
+ .brand p{display:none}
+ .search{width:auto;flex:1 1 160px}
+ #how{padding:0 10px}
+ .ylab{min-width:120px}
+ .zoom{bottom:auto;top:12px;left:auto;right:12px}
+}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.seg button{min-height:44px;padding:0 14px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;white-space:nowrap}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#gvp .sph{fill:light-dark(#e6d8b8,#191410);stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+#gvp .grat{fill:none;stroke:var(--line);stroke-width:.6;opacity:.6;vector-effect:non-scaling-stroke}
+#gvp .land{fill:var(--paper);stroke:light-dark(#b9a27a,#5a4b3a);stroke-width:.8;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#gvp .gl{stroke:var(--c);stroke-opacity:.45;stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer;transition:opacity .3s}
+#gvp .gl.sel{stroke:var(--ink);stroke-opacity:1;stroke-width:2}
+#gvp .gl.off,#mnodes .n.off{display:none}
+.more{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin:18px 0 4px;border:1px solid var(--ink);border-radius:12px;background:var(--ink);color:var(--paper);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.more:hover{background:var(--acc);border-color:var(--acc)}
+.more svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+#art{position:fixed;inset:0;z-index:60;background:var(--paper);overflow-y:auto;overscroll-behavior:contain}
+#art .bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:8px max(16px,2vw);background:var(--paper);border-bottom:1px solid var(--line)}
+#art .bar b{font:600 20px "Cormorant Garamond",Georgia,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#art .bar .btn{display:inline-flex;align-items:center;gap:6px}
+#art .bar svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round}
+.ah{position:relative;margin:0}
+.ah img{background:#1b140e}
+.ah img{display:block;width:100%;height:min(62vh,640px);object-fit:cover}
+.ah figcaption{max-width:1180px;margin:0 auto;padding:8px max(16px,2vw) 0;font-size:13px;color:var(--mute);background:var(--paper)}
+.aw{max-width:1180px;margin:0 auto;padding:0 max(16px,2vw) 64px}
+.atop{padding:22px 0 18px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.atop .kick{margin:0 0 6px}
+.atop h1{font:600 clamp(40px,6vw,64px)/1.02 "Cormorant Garamond",Georgia,serif;margin:0}
+.atop .sub{font:italic 500 clamp(20px,2.4vw,26px)/1.25 "Cormorant Garamond",Georgia,serif;color:var(--mute);margin:6px 0 0}
+.ag{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
+.amain{max-width:68ch}
+.lede{font:500 clamp(20px,2.2vw,23px)/1.5 "Cormorant Garamond",Georgia,serif;margin:18px 0 0;max-width:62ch}
+.lede::first-letter{float:left;font:600 4.1em/.82 "Cormorant Garamond",Georgia,serif;margin:.06em .08em 0 0;color:var(--c)}
+.ag h2{font:600 30px/1.15 "Cormorant Garamond",Georgia,serif;margin:34px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+.amain p{font-size:17px;line-height:1.7;margin:0 0 14px}
+.fig{margin:22px 0 26px}
+.fig img{display:block;width:100%;height:auto;border-radius:6px;background:var(--b1)}
+.fig figcaption,.cap{font-size:13.5px;line-height:1.45;color:var(--mute);margin-top:8px}
+.fig.tall img{max-height:620px;width:auto;max-width:100%;margin:0 auto}
+.fbox{position:sticky;top:76px;border:1px solid var(--line);border-radius:12px;padding:18px 18px 8px;background:var(--bg)}
+.fbox h3{font:600 22px "Cormorant Garamond",Georgia,serif;margin:0 0 8px}
+.fbox dl{margin:0}
+.fbox dt{font-size:12.5px;color:var(--mute);margin-top:10px}
+.fbox dd{margin:2px 0 0;font-size:15px;line-height:1.4}
+.fbox .fig{margin:16px 0 10px}
+.atl{list-style:none;margin:10px 0 0;padding:0;border-left:2px solid var(--c)}
+.atl li{position:relative;padding:0 0 14px 20px}
+.atl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--c)}
+.atl b{display:block;font:600 15px Inter,system-ui,sans-serif}
+.atl span{font-size:15.5px}
+.arel{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acr{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+.acr a{color:inherit}
+.acr li{margin:3px 0}
+@media(max-width:899px){.ag{grid-template-columns:minmax(0,1fr);gap:0}.fbox{position:static;margin-bottom:8px}.ag .aside{order:-1}.ah img{height:min(42vh,360px)}}
+@media(prefers-reduced-motion:reduce){.e,.n{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><h1>Цивилизации мира</h1><p>От первых полей до глобальной сети: как всё связано</p></div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Найти цивилизацию…" autocomplete="off" aria-label="Поиск по карте">
+    <div id="res" hidden></div>
+  </div>
+  <div class="seg" role="group" id="mode"><button data-m="circle" aria-pressed="true">Круг</button><button data-m="map" aria-pressed="false">Карта</button></div>
+  <button class="btn" id="lang">EN</button>
+  <button class="btn" id="how">Как читать карту</button>
+</header>
+<nav id="threads" aria-label="Нити идей"><span>Нити идей:</span></nav>
+<main id="stage">
+  <svg id="map" role="img" aria-label="Карта цивилизаций: центр — начало истории, кольца — эпохи, секторы — регионы">
+    <g id="vp"><g id="bg"></g><g id="edges"></g><g id="tp"></g><g id="trg"></g><g id="nodes"></g><g id="labs"></g></g>
+    <g id="gvp" style="display:none"><defs id="gdefs"></defs><g id="gbase"></g><g id="glow"></g><g id="mnodes"></g><g id="mlabs"></g></g>
+  </svg>
+  <div class="zoom">
+    <button id="zin" aria-label="Приблизить"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></button>
+    <button id="zout" aria-label="Отдалить"><svg viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button>
+    <button id="zfit" aria-label="Показать всю карту"><svg viewBox="0 0 20 20"><path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5"/></svg></button>
+  </div>
+  <aside id="panel" hidden>
+    <div class="ptools">
+      <button id="pback" aria-label="Назад"><svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></button>
+      <button id="pclose" aria-label="Закрыть"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+    </div>
+    <div id="pb"></div>
+  </aside>
+</main>
+<section id="art" hidden aria-live="polite"></section>
+<footer>
+  <button id="play" aria-label="Проиграть историю"><svg viewBox="0 0 16 16"><path d="M3 1.5v13L14 8z"/></svg></button>
+  <input id="yr" type="range" min="0" max="1000" step="1" value="1000" aria-label="Год на шкале времени">
+  <div class="ylab"><b id="ytxt">Все эпохи</b><span id="etxt">Двигайте шкалу, чтобы увидеть мир в любой год</span></div>
+  <div class="fbtn">
+    <button class="btn" id="world">Мир в этот год</button>
+    <button class="btn" id="all" aria-pressed="true">Все эпохи</button>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="data_en.js"></script>
+<script src="geo.js"></script>
+<script src="articles/credits.js"></script>
+<script>
+{
+const D = window.CIV, NS = "http://www.w3.org/2000/svg";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const LANG = (() => { let l = null; try { l = localStorage.getItem("civ-lang"); } catch (e) {} if (!l) { const m = /civlang=(ru|en)/.exec(window.name || ""); if (m) l = m[1]; } return l === "en" ? "en" : "ru"; })();
+if (LANG === "en" && window.CIV_EN) {
+  const E = window.CIV_EN;
+  D.regions.forEach(r => { r.n = E.regions[r.id] || r.n; });
+  D.eras.forEach((e, i) => { e.n = E.eras[i] || e.n; });
+  Object.keys(D.traits).forEach(k => { if (E.traits[k]) D.traits[k] = E.traits[k]; });
+  D.nodes.forEach(n => Object.assign(n, E.nodes[n.id] || {}));
+  D.turns.forEach(x => Object.assign(x, E.turns[x.id] || {}));
+  D.threads.forEach(x => { const e = E.threads[x.id]; if (!e) return; x.n = e.n; x.d = e.d; x.steps.forEach((st, i) => { if (e.steps[i]) st[1] = e.steps[i]; }); });
+  D.edges.forEach(e => { const v = E.edges[e[0] + ">" + e[1]]; if (v) e[3] = v; });
+}
+const TX = {
+ ru: { title: "Цивилизации мира", sub: "От первых полей до глобальной сети: как всё связано", find: "Найти цивилизацию…", findAria: "Поиск по карте", how: "Как читать карту", lang: "EN", langAria: "Switch to English", thr: "Нити идей:", thrAria: "Нити идей", mapAria: "Карта цивилизаций: центр — начало истории, кольца — эпохи, секторы — регионы",
+  zin: "Приблизить", zout: "Отдалить", zfit: "Показать всю карту", back: "Назад", close: "Закрыть", play: "Проиграть историю", pause: "Пауза", yrAria: "Год на шкале времени",
+  all: "Все эпохи", hint: "Двигайте шкалу, чтобы увидеть мир в любой год", world: "Мир в этот год", simul: "одновременно",
+  types: { h: "наследие", c: "завоевание", t: "обмен", i: "влияние идей" },
+  eradesc: ["Земледелие, первые деревни и протогорода.", "У великих рек появляются города, письменность и первые государства.", "Железо, алфавит, великие империи и учения Осевого времени.", "Мировые религии строят новые миры: ислам, христианская Европа, Китай Тан и Сун, монголы.", "Океаны соединяют континенты; пороховые империи; Возрождение и наука.", "Промышленность, нации, мировые войны и глобальная сеть."],
+  circle: "Круг", map: "Карта", modeAria: "Вид", geoAria: "Карта мира: где были цивилизации в выбранный год", more: "Узнать больше", backMap: "К карте", facts: "Коротко", tline: "Главные даты", related: "Связанные цивилизации", credits: "Изображения: Wikimedia Commons", loading: "Загрузка…", loadErr: "Не удалось загрузить статью.", bce: " до н. э.", ce: " н. э.", yr: " г.", oldest: "Древнейшее время",
+  rise: "Почему возникла?", made: "Что создала?", fall: "Почему пала?", pass: "Что передала и кому?", from: "Откуда пришло", to: "Куда ушло", via: "Нити идей через эту цивилизацию",
+  turn: "Перелом", what: "Что произошло", why: "Почему", chg: "Что изменилось", rel: "Кого затронул",
+  thread: "Нить идей", branch: "Новая ветка. ", slice: "Срез времени", worldIn: "Мир в ", turning: "Идёт перелом", coexist: "Существуют одновременно: ", none: "Ничего не найдено", turnWord: "перелом",
+  guide: "Путеводитель", introT: "Как читать карту", lead: "Это карта всей истории цивилизаций. Она устроена как часы: где и когда — всегда видно по месту на карте.",
+  struct: "Устройство", lis: ["<b>Центр</b> — начало: неолитическая революция, когда люди стали выращивать еду.", "<b>Расстояние от центра — время.</b> Каждое кольцо — эпоха. Чем дальше от центра, тем ближе к нам.", "<b>Сектор и цвет — регион мира.</b>", "<b>Ромбы</b> — переломы: события, после которых мир менялся.", "<b>Внешний пунктир</b> — глобальная цивилизация, куда сходятся все нити."],
+  lines: "Линии — это связи", use: "Как пользоваться", uses: ["Нажмите на кружок: откроется карточка из четырёх вопросов, а на карте подсветятся все связи.", "<b>Нити идей</b> сверху показывают, как одна идея путешествует через века.", "<b>Шкала времени</b> внизу оставляет яркими только тех, кто жил в выбранный год. Кнопка ▸ проигрывает всю историю.", "<b>EN / RU</b> вверху переключает язык."],
+  civ: "Что такое цивилизация?", civP: "Учёные обычно называют пять признаков. В каждой карточке видно, какие из них сильнее всего проявились.", start: "С чего начать", thW: "Нить: письменность" },
+ en: { title: "Civilizations of the world", sub: "From the first fields to the global network: how it all connects", find: "Find a civilization…", findAria: "Search the map", how: "How to read the map", lang: "RU", langAria: "Переключить на русский", thr: "Idea threads:", thrAria: "Idea threads", mapAria: "Map of civilizations: the centre is the start of history, rings are eras, sectors are regions",
+  zin: "Zoom in", zout: "Zoom out", zfit: "Show the whole map", back: "Back", close: "Close", play: "Play history", pause: "Pause", yrAria: "Year on the timeline",
+  all: "All eras", hint: "Move the slider to see the world in any year", world: "World in this year", simul: "at the same time",
+  types: { h: "heritage", c: "conquest", t: "exchange", i: "influence of ideas" },
+  eradesc: ["Farming, the first villages and proto-towns.", "By the great rivers, cities, writing and the first states appear.", "Iron, the alphabet, great empires and the teachings of the Axial Age.", "World religions build new worlds: Islam, Christian Europe, Tang and Song China, the Mongols.", "Oceans link the continents; gunpowder empires; the Renaissance and science.", "Industry, nations, world wars and the global network."],
+  circle: "Circle", map: "Map", modeAria: "View", geoAria: "World map: where civilizations were in the chosen year", more: "Find out more", backMap: "Back to map", facts: "At a glance", tline: "Key dates", related: "Related civilizations", credits: "Images: Wikimedia Commons", loading: "Loading…", loadErr: "The article could not be loaded.", bce: " BCE", ce: " CE", yr: "", oldest: "Deep past",
+  rise: "Why did it rise?", made: "What did it create?", fall: "Why did it fall?", pass: "What did it pass on, and to whom?", from: "Where it came from", to: "Where it went", via: "Idea threads through this civilization",
+  turn: "Turning point", what: "What happened", why: "Why", chg: "What changed", rel: "Who it affected",
+  thread: "Idea thread", branch: "New branch. ", slice: "Slice of time", worldIn: "The world in ", turning: "A turning point is under way", coexist: "Existing at the same time: ", none: "Nothing found", turnWord: "turning point",
+  guide: "Guide", introT: "How to read the map", lead: "This is a map of the whole history of civilizations. It works like a clock face: where and when are always shown by position on the map.",
+  struct: "Layout", lis: ["<b>The centre</b> is the beginning: the Neolithic Revolution, when people started growing food.", "<b>Distance from the centre is time.</b> Each ring is an era. The farther from the centre, the closer to us.", "<b>Sector and colour show the region of the world.</b>", "<b>Diamonds</b> are turning points: events after which the world changed.", "<b>The outer dotted ring</b> is global civilization, where all threads meet."],
+  lines: "Lines are connections", use: "How to use it", uses: ["Tap a circle: a card with four questions opens, and all its connections light up on the map.", "<b>Idea threads</b> at the top show how one idea travels through the centuries.", "<b>The timeline</b> at the bottom keeps bright only those alive in the chosen year. The ▸ button plays all of history.", "<b>EN / RU</b> at the top switches the language."],
+  civ: "What is a civilization?", civP: "Scholars usually name five features. Each card shows which of them were strongest.", start: "Where to start", thW: "Thread: writing" }
+}[LANG];
+document.documentElement.lang = LANG;
+document.title = TX.title;
+$("h1").textContent = TX.title; $(".brand p").textContent = TX.sub;
+$("#q").placeholder = TX.find; $("#q").setAttribute("aria-label", TX.findAria);
+$("#how").textContent = TX.how; document.querySelectorAll("#mode button").forEach(b => b.textContent = TX[b.dataset.m]); $("#mode").setAttribute("aria-label", TX.modeAria); $("#lang").textContent = TX.lang; $("#lang").setAttribute("aria-label", TX.langAria);
+$("#threads > span").textContent = TX.thr; $("#threads").setAttribute("aria-label", TX.thrAria); $("#map").setAttribute("aria-label", TX.mapAria);
+[["#zin", "zin"], ["#zout", "zout"], ["#zfit", "zfit"], ["#pback", "back"], ["#pclose", "close"], ["#play", "play"], ["#yr", "yrAria"]].forEach(([s, k]) => $(s).setAttribute("aria-label", TX[k]));
+$("#ytxt").textContent = TX.all; $("#etxt").textContent = TX.hint; $("#world").textContent = TX.world; $("#all").textContent = TX.all;
+$("#lang").onclick = () => { const nl = LANG === "en" ? "ru" : "en"; try { localStorage.setItem("civ-lang", nl); } catch (e) {} window.name = (window.name || "").replace(/civlang=(ru|en)/g, "") + "civlang=" + nl; location.reload(); };
+TX.uses.push(LANG === "en" ? "<b>Circle / Map</b> at the top switches to a real world map: pick a year on the timeline and see where each civilization was. Glowing areas show their rough extent." : "<b>Круг / Карта</b> вверху переключает на настоящую карту мира: выберите год на шкале и увидите, где была каждая цивилизация. Светлые пятна показывают примерный размах.");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const STOPS = [[-10000,70],[-3500,160],[-1200,430],[500,770],[1500,1090],[1800,1270],[2026,1450]];
+const RMAX = 1450, GR = 1530, RLAB = 1615, EXT = 1690;
+const rOf = y => { if (y <= STOPS[0][0]) return STOPS[0][1]; for (let i = 1; i < STOPS.length; i++) { const [y1, r1] = STOPS[i], [y0, r0] = STOPS[i-1]; if (y <= y1) return r0 + (r1 - r0) * (y - y0) / (y1 - y0); } return RMAX; };
+const yOf = r => { if (r <= STOPS[0][1]) return STOPS[0][0]; for (let i = 1; i < STOPS.length; i++) { const [y1, r1] = STOPS[i], [y0, r0] = STOPS[i-1]; if (r <= r1) return y0 + (y1 - y0) * (r - r0) / (r1 - r0); } return 2026; };
+const TYPES = TX.types;
+const ERADESC = TX.eradesc;
+const SPANS = { neolith: [-10000,-3500], t_bronze: [-1200,-1100], t_axial: [-800,-200], t_rome: [400,700], t_plague: [1347,1400], t_1492: [1492,1550], t_industrial: [1760,1850], t_wars: [1914,1975], t_digital: [1970,2026] };
+
+/* ── сектора ── */
+const REG = {}; D.regions.forEach(r => REG[r.id] = r);
+const TW = D.regions.reduce((s, r) => s + r.w, 0), U = 2 * Math.PI / TW;
+let acc = 0; D.regions.forEach(r => { r.a0 = acc; acc += r.w * U; r.a1 = acc; });
+const SH = (REG.af.a0 + REG.af.a1) / 2;
+D.regions.forEach(r => { r.a0 -= SH; r.a1 -= SH; r.am = (r.a0 + r.a1) / 2; });
+const P = (r, a) => [r * Math.sin(a), -r * Math.cos(a)];
+const eraOf = y => { let i = 0; D.eras.forEach((e, j) => { if (y >= e.y0) i = j; }); return i; };
+const fmtY = y => { if (y < 0) { const v = -y, s = v > 1000 ? Math.round(v / 50) * 50 : Math.round(v / 10) * 10; return s + TX.bce; } const s = y < 1500 ? Math.round(y / 10) * 10 : Math.round(y); return s + (s < 1000 ? TX.ce : TX.yr); };
+
+/* ── элементы карты ── */
+const items = [], byId = {};
+D.nodes.forEach(n => { const it = Object.assign({}, n, { kind: "civ", rad: rOf(n.y0) }); items.push(it); byId[it.id] = it; });
+D.turns.forEach(t => { const sp = SPANS[t.id] || [t.y, t.y + 100]; const it = Object.assign({}, t, { kind: "turn", r: t.a || "me", y0: sp[0], y1: sp[1], rad: t.center ? 0 : rOf(t.y), imp: 2 }); items.push(it); byId[it.id] = it; });
+
+/* ── раскладка: время задаёт радиус, угол подбирается без наложений ── */
+const ang = d => { d = (d + Math.PI) % (2 * Math.PI); if (d < 0) d += 2 * Math.PI; return d - Math.PI; };
+byId.neolith.pos = [0, 0]; byId.neolith.fixed = true;
+byId.aborigines.rad = 105; byId.aborigines.a = REG.oc.am; byId.aborigines.fixed = true;
+byId.global.rad = GR; byId.global.a = Math.PI; byId.global.fixed = true;
+const free = items.filter(it => !it.fixed);
+D.regions.forEach(rg => {
+  const w = rg.a1 - rg.a0;
+  free.filter(i => i.r === rg.id).sort((a, b) => a.rad - b.rad).forEach((it, i) => {
+    it.a = it.kind === "turn" ? rg.a0 + w * it.f : rg.a0 + w * (0.15 + 0.7 * ((i * 0.618034 + 0.5) % 1));
+  });
+});
+const DMIN = 104;
+for (let iter = 0; iter < 700; iter++) {
+  for (let i = 0; i < free.length; i++) for (let j = i + 1; j < free.length; j++) {
+    const A = free[i], B = free[j];
+    if (Math.abs(A.rad - B.rad) >= DMIN) continue;
+    const [ax, ay] = P(A.rad, A.a), [bx, by] = P(B.rad, B.a);
+    const d = Math.hypot(ax - bx, ay - by); if (d >= DMIN) continue;
+    const da = ang(A.a - B.a), s = da === 0 ? 1 : Math.sign(da), push = (DMIN - d) * 0.25;
+    A.a += s * push / A.rad; B.a -= s * push / B.rad;
+  }
+  free.forEach(it => { const rg = REG[it.r], pad = Math.min(36 / it.rad, (rg.a1 - rg.a0) * 0.3); it.a = Math.min(rg.a1 - pad, Math.max(rg.a0 + pad, it.a)); });
+}
+items.forEach(it => { if (!it.pos) it.pos = P(it.rad, it.a); });
+
+/* ── отрисовка ── */
+let scaled = [];
+let MODE = "circle";
+let h = `<circle r="${EXT}" class="disk"/>`;
+const ringR = STOPS.slice(1).map(s => s[1]);
+for (let i = ringR.length - 1; i >= 1; i--) h += `<circle r="${ringR[i]}" class="band b${i % 2}"/>`;
+h += `<circle r="${ringR[0]}" class="core"/>`;
+D.regions.forEach(rg => {
+  const [x1, y1] = P(ringR[0], rg.a0), [x2, y2] = P(RMAX + 30, rg.a0);
+  h += `<line class="sep" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+  const ra = RMAX + 55, [ax, ay] = P(ra, rg.a0 + 0.02), [bx, by] = P(ra, rg.a1 - 0.02);
+  h += `<path class="arc" style="--c:var(--${rg.id})" d="M${ax} ${ay}A${ra} ${ra} 0 0 1 ${bx} ${by}"/>`;
+});
+h += `<circle r="${GR}" class="gring" data-id="global"><title>${esc(byId.global.n)}</title></circle>`;
+$("#bg").innerHTML = h;
+
+const short = n => n.length > 20 && n.includes(" ") ? (() => { const m = n.length / 2; let best = -1; for (let i = 0; i < n.length; i++) if (n[i] === " " && (best < 0 || Math.abs(i - m) < Math.abs(best - m))) best = i; return [n.slice(0, best), n.slice(best + 1)]; })() : [n];
+let nh = "";
+items.forEach(it => {
+  const sz = it.center ? 13 : it.id === "global" ? 9 : it.kind === "turn" ? 8 : [0, 8, 7, 6][it.imp];
+  const shape = it.kind === "turn" && !it.center ? `<path class="dotc" d="M0 ${-sz}L${sz} 0L0 ${sz}L${-sz} 0Z"/>` : `<circle class="dotc" r="${sz}"/>`;
+  const lines = short(it.n);
+  const tx = `<text y="${sz + 16}">${lines.map((l, i) => `<tspan x="0" dy="${i ? 15 : 0}">${esc(l)}</tspan>`).join("")}</text>`;
+  const cls = it.kind + (it.center ? " center" : "") + (it.id === "global" ? " glob" : "");
+  nh += `<g class="n ${cls}" data-id="${it.id}" style="--c:var(--${it.r})"><circle class="hit" r="${sz + 10}"/><circle class="halo" r="${sz + 5}"/>${shape}${tx}</g>`;
+});
+$("#nodes").innerHTML = nh;
+items.forEach(it => { it.el = $(`#nodes [data-id="${it.id}"]`); scaled.push(it); });
+
+let eh = "";
+D.edges.forEach(([a, b, t], i) => {
+  const A = byId[a], B = byId[b]; if (!A || !B) { console.warn("missing node", a, b); return; }
+  const [x1, y1] = A.pos, [x2, y2] = B.pos, mx = (x1 + x2) / 2 * 0.8, my = (y1 + y2) / 2 * 0.8;
+  eh += `<path class="e ${t}${b === "global" ? " g" : ""}" data-i="${i}" style="--c:var(--${A.r})" d="M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}"/>`;
+});
+$("#edges").innerHTML = eh;
+const edgeEls = [...document.querySelectorAll("#edges path")].map(p => ({ el: p, e: D.edges[+p.dataset.i] }));
+
+/* подписи эпох и регионов — постоянного экранного размера */
+const labs = [];
+const addLab = (x, y, html, cls, style) => { const g = document.createElementNS(NS, "g"); g.setAttribute("class", "lab " + cls); if (style) g.setAttribute("style", style); g.innerHTML = html; $(MODE === "map" ? "#mlabs" : "#labs").appendChild(g); const L = { el: g, pos: [x, y] }; labs.push(L); scaled.push(L); return L; };
+D.regions.forEach(rg => { const [x, y] = P(RLAB, rg.am); addLab(x, y, `<text y="7">${esc(rg.n)}</text>`, "rl", `--c:var(--${rg.id})`); });
+D.eras.forEach((e, i) => { if (!i) return; const r = (STOPS[i][1] + STOPS[i + 1][1]) / 2, [x, y] = P(r, REG.eu.a0); addLab(x, y, `<text class="t1" y="-2">${esc(e.n)}</text><text class="t2" y="14">${esc(fmtY(e.y0))}</text>`, "el"); });
+const ringEl = document.createElementNS(NS, "g"); ringEl.setAttribute("class", "tr"); ringEl.innerHTML = `<circle r="100"/>`; $("#trg").appendChild(ringEl); ringEl.style.display = "none";
+const ringLab = addLab(0, 0, `<rect x="-62" y="-14" width="124" height="26" rx="13"/><text y="4">…</text>`, "tl"); ringLab.el.style.display = "none";
+
+/* ── карта мира ── */
+const G = window.CIV_GEO, cscaled = scaled, mscaled = [];
+items.forEach(it => { it.cpos = it.pos; it.cel = it.el; const g = G && G.pos[it.id]; if (g) it.mpos = [g[0], g[1]]; it.mr = g ? g[2] : 0; });
+if (G) {
+  $("#gdefs").innerHTML = D.regions.map(r => `<radialGradient id="gg-${r.id}"><stop offset="0" style="stop-color:var(--${r.id});stop-opacity:.42"/><stop offset=".6" style="stop-color:var(--${r.id});stop-opacity:.2"/><stop offset="1" style="stop-color:var(--${r.id});stop-opacity:.04"/></radialGradient>`).join("");
+  $("#gbase").innerHTML = `<g transform="translate(0 ${G.dy})"><path class="sph" d="${G.sphere}"/><path class="grat" d="${G.grat}"/><path class="land" d="${G.land}"/></g>`;
+  let gh = "", mh = "";
+  items.slice().sort((a, b) => b.mr - a.mr).forEach(it => { if (!it.mpos) return; gh += `<circle class="gl" data-id="${it.id}" cx="${it.mpos[0]}" cy="${it.mpos[1]}" r="${Math.max(it.mr, 14)}" fill="url(#gg-${it.r})" style="--c:var(--${it.r})"><title>${esc(it.n)}</title></circle>`; });
+  $("#glow").innerHTML = gh;
+  items.forEach(it => { if (it.mpos) mh += it.cel.outerHTML; });
+  $("#mnodes").innerHTML = mh;
+  items.forEach(it => { if (!it.mpos) return; it.mel = $(`#mnodes [data-id="${it.id}"]`); it.gel = $(`#glow [data-id="${it.id}"]`); mscaled.push({ get el() { return it.mel; }, pos: it.mpos }); });
+}
+
+/* ── вид: масштаб и сдвиг ── */
+let vp = $("#vp");
+const svg = $("#map"), stage = $("#stage"), panel = $("#panel");
+let k = 0.3, tx = 0, ty = 0, kmin = 0.1, anim = 0, touched = false, labRaf = 0;
+const desk = () => innerWidth >= 900;
+const vis = () => { const w = stage.clientWidth, hh = stage.clientHeight, open = !panel.hidden; if (open && desk()) return { w: w - 410, h: hh, cx: (w - 410) / 2, cy: hh / 2 }; if (open) { const vh = hh * 0.44; return { w, h: vh, cx: w / 2, cy: vh / 2 }; } return { w, h: hh, cx: w / 2, cy: hh / 2 }; };
+function apply() {
+  vp.setAttribute("transform", `translate(${tx} ${ty}) scale(${k})`);
+  const s = 1 / k;
+  for (const it of scaled) it.el.setAttribute("transform", `translate(${it.pos[0]} ${it.pos[1]}) scale(${s})`);
+  if (!labRaf) labRaf = requestAnimationFrame(() => { labRaf = 0; relabel(); });
+}
+const zmax = () => MODE === "map" ? 9 : 2.6;
+function fitK() { const v = vis(); if (MODE === "map") return Math.min((v.w - 24) / G.w, (v.h - 24) / G.h); return Math.min((v.w - 130) / (2 * RLAB), (v.h - 56) / (2 * RLAB)); }
+function fit(animate) { const nk = fitK(), v = vis(), c = MODE === "map" ? [G.w / 2, G.h / 2] : [0, 0]; kmin = nk * 0.8; go(nk, v.cx - c[0] * nk, v.cy - c[1] * nk, animate); }
+function go(nk, ntx, nty, animate) {
+  cancelAnimationFrame(anim);
+  if (!animate || reduce) { k = nk; tx = ntx; ty = nty; apply(); return; }
+  const k0 = k, x0 = tx, y0 = ty, t0 = performance.now();
+  const step = t => { let p = Math.min(1, (t - t0) / 480); p = 1 - (1 - p) ** 3; k = k0 + (nk - k0) * p; tx = x0 + (ntx - x0) * p; ty = y0 + (nty - y0) * p; apply(); if (p < 1) anim = requestAnimationFrame(step); };
+  anim = requestAnimationFrame(step);
+}
+function focusOn(id) { const it = byId[id]; if (!it || !it.pos) return; touched = true; const v = vis(), nk = MODE === "map" ? Math.max(k, fitK() * 2.2) : Math.max(k, Math.min(0.75, fitK() * 2.6)); go(nk, v.cx - it.pos[0] * nk, v.cy - it.pos[1] * nk, true); }
+function focusSet(ids) {
+  const pts = ids.map(i => byId[i]).filter(i => i && i.pos).map(i => i.pos); if (!pts.length) return; touched = true;
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const pd = MODE === "map" ? 60 : 160, x0 = Math.min(...xs) - pd, x1 = Math.max(...xs) + pd, y0 = Math.min(...ys) - pd * .75, y1 = Math.max(...ys) + pd;
+  const v = vis(), nk = Math.min(MODE === "map" ? 4 : 1.1, Math.max(kmin, Math.min(v.w / (x1 - x0), v.h / (y1 - y0))));
+  go(nk, v.cx - (x0 + x1) / 2 * nk, v.cy - (y0 + y1) / 2 * nk, true);
+}
+function zoomAt(px, py, f) { const nk = Math.min(zmax(), Math.max(kmin, k * f)); tx = px - (px - tx) * nk / k; ty = py - (py - ty) * nk / k; k = nk; apply(); }
+
+/* подписи: показываем важные, прячем наложения */
+function measure() { items.forEach(it => { if (!it.el) return; it.el.classList.remove("nolab"); const b = it.el.querySelector("text").getBBox(); it.lw = b.width; it.lh = b.height; it.ly = b.y; }); if (MODE === "circle") labs.forEach(L => { if (L === ringLab) return; const d = L.el.style.display; L.el.style.display = ""; try { L.bb = L.el.getBBox(); } catch (e) { L.bb = { x: 0, y: 0, width: 0, height: 0 }; } L.el.style.display = d; }); }
+measure();
+ringLab.bb = { x: -62, y: -14, width: 124, height: 26 };
+function relabel() {
+  const boxes = [];
+  if (MODE === "circle") for (const L of labs) { if (L.el.style.display === "none") continue; const sx = L.pos[0] * k + tx, sy = L.pos[1] * k + ty; const b = { x: sx + L.bb.x - 4, y: sy + L.bb.y - 2, w: L.bb.width + 8, h: L.bb.height + 4 }; const ok = !boxes.some(o => b.x < o.x + o.w && b.x + b.w > o.x && b.y < o.y + o.h && b.y + b.h > o.y); L.el.style.visibility = ok ? "" : "hidden"; if (ok) boxes.push(b); }
+  const pr = it => it.id === S.sel ? -20 : it.id === S.hover ? -15 : it.foc ? -8 + it.imp : it.dim ? 10 + it.imp : it.imp;
+  const order = items.filter(it => it.el && !it.off).sort((a, b) => pr(a) - pr(b));
+  for (const it of order) {
+    const sx = it.pos[0] * k + tx, sy = it.pos[1] * k + ty;
+    const b = { x: sx - it.lw / 2 - 3, y: sy + it.ly - 2, w: it.lw + 6, h: it.lh + 4 };
+    let ok = true;
+    if (MODE === "circle" && it.dim && (S.sel || S.thread) && !it.foc) ok = false;
+    if (ok) for (const o of boxes) if (b.x < o.x + o.w && b.x + b.w > o.x && b.y < o.y + o.h && b.y + b.h > o.y) { ok = false; break; }
+    if (ok) boxes.push(b);
+    it.el.classList.toggle("nolab", !ok);
+  }
+}
+
+/* ── состояние ── */
+const S = { sel: null, thread: null, year: null, hover: null };
+const TH = {}; D.threads.forEach(t => TH[t.id] = t);
+function threadLinks(t) { const out = []; t.steps.forEach((s, i) => { const from = s[2] === "-" ? null : (s[2] || (i ? t.steps[i - 1][0] : null)); if (from) out.push([from, s[0]]); }); return out; }
+function refresh() {
+  const foc = new Set(), hot = new Set();
+  if (S.sel) { foc.add(S.sel); D.edges.forEach(([a, b], i) => { if (a === S.sel || b === S.sel) { foc.add(a); foc.add(b); hot.add(i); } }); (byId[S.sel].rel || []).forEach(x => foc.add(x)); }
+  const T = S.thread && TH[S.thread];
+  if (T) T.steps.forEach(s => foc.add(s[0]));
+  items.forEach(it => {
+    let dim = false;
+    if (S.year != null && !(it.y0 <= S.year && S.year <= it.y1)) dim = true;
+    if ((S.sel || T) && !foc.has(it.id)) dim = true;
+    it.dim = dim; it.foc = foc.has(it.id);
+    if (it.cel) { it.cel.classList.toggle("dim", dim); it.cel.classList.toggle("sel", it.id === S.sel); it.cel.classList.toggle("foc", it.foc && it.id !== S.sel); }
+    if (it.mel) {
+      const alive = S.year == null || (it.y0 <= S.year && S.year <= it.y1);
+      const off = it.id !== S.sel && (T ? !it.foc : !alive);
+      it.off = MODE === "map" && off;
+      it.mel.classList.toggle("off", off); it.gel.classList.toggle("off", off);
+      it.mel.classList.toggle("sel", it.id === S.sel); it.gel.classList.toggle("sel", it.id === S.sel);
+    } else it.off = MODE === "map";
+  });
+  edgeEls.forEach(({ el, e }) => {
+    const i = D.edges.indexOf(e), isHot = hot.has(i);
+    const m = (S.sel && !isHot) || (T && !isHot) || (S.year != null && (byId[e[0]].dim || byId[e[1]].dim) && !isHot);
+    el.classList.toggle("hot", isHot); el.classList.toggle("mute", !!m);
+  });
+  let tp = "";
+  if (T) threadLinks(T).forEach(([a, b]) => { const A = byId[a], B = byId[b]; const [x1, y1] = A.pos, [x2, y2] = B.pos; tp += `<path d="M${x1} ${y1}Q${(x1 + x2) / 2 * 0.85} ${(y1 + y2) / 2 * 0.85} ${x2} ${y2}"/>`; });
+  $("#tp").innerHTML = tp;
+  document.querySelectorAll("#labs .bd, #mlabs .bd").forEach(g => { [cscaled, mscaled].forEach(a => { const j = a.findIndex(s => s.el === g); if (j >= 0) a.splice(j, 1); }); g.remove(); });
+  if (T) T.steps.forEach((s, i) => { const it = byId[s[0]]; if (!it.pos) return; const L = addLab(it.pos[0], it.pos[1], `<circle cx="13" cy="-13" r="10"/><text x="13" y="-9">${i + 1}</text>`, "bd"); labs.pop(); L.el.setAttribute("transform", ""); });
+  apply();
+}
+
+/* ── панель ── */
+const pb = $("#pb"); let stack = [], cur = null;
+const dotOf = id => `<span class="dot" style="--c:var(--${byId[id].r})"></span>`;
+const goBtn = id => `<button class="go" data-go="${id}" style="--c:var(--${byId[id].r})"><span class="dot"></span>${esc(byId[id].n)}</button>`;
+const sample = t => `<svg viewBox="0 0 36 12"><path class="e ${t}" style="--c:var(--ink)" d="M1 6H35"/></svg>`;
+function vIntro() {
+  return `<div class="kick">${TX.guide}</div><h2>${TX.introT}</h2>
+  <p class="lead">${TX.lead}</p>
+  <h3>${TX.struct}</h3>
+  <ul>${TX.lis.map(l => `<li>${l}</li>`).join("")}</ul>
+  <div class="regs" style="margin-top:10px">${D.regions.map(r => `<span><span class="dot" style="--c:var(--${r.id})"></span>${esc(r.n)}</span>`).join("")}</div>
+  <h3>${TX.lines}</h3>
+  <div class="legend">${Object.entries(TYPES).map(([t, n]) => `<div>${sample(t)}<span>${n[0].toUpperCase() + n.slice(1)}</span></div>`).join("")}</div>
+  <h3>${TX.use}</h3>
+  <ul>${TX.uses.map(l => `<li>${l}</li>`).join("")}</ul>
+  <h3>${TX.civ}</h3>
+  <p>${TX.civP}</p>
+  <div class="five">${Object.values(D.traits).map(([n, d]) => `<div><b>${esc(n)}</b> — ${esc(d)}</div>`).join("")}</div>
+  <h3>${TX.start}</h3>
+  <div class="start">${goBtn("neolith")}${goBtn("sumer")}<button class="go" data-th="write">${TX.thW}</button></div>`;
+}
+/* ── статьи «Узнать больше» ── */
+const ARTS = new Set(window.ART_LIST || []);
+const artEl = $("#art"); let artFor = null;
+const imgSrc = k => (window.ART_DATA && ART_DATA[k]) || "articles/img/" + k + ".webp";
+function loadArt(id) {
+  if (window.ART && ART[id]) return Promise.resolve(ART[id]);
+  return new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = `articles/${id}.js`; sc.onload = () => (window.ART && ART[id]) ? ok(ART[id]) : no(); sc.onerror = no; document.head.appendChild(sc); });
+}
+function fig(im, cls) {
+  const I = (window.ART_IMG || {})[im.k] || {};
+  return `<figure class="fig${cls ? " " + cls : ""}"><img src="${imgSrc(im.k)}" alt="${esc(im[LANG])}" loading="lazy" decoding="async"${I.w ? ` width="${I.w}" height="${I.h}"` : ""}><figcaption>${esc(im[LANG])}</figcaption></figure>`;
+}
+function openArt(id) {
+  const it = byId[id]; if (!it || !ARTS.has(id)) return;
+  stopPlay(); artFor = id;
+  artEl.hidden = false; artEl.style.setProperty("--c", `var(--${it.r})`);
+  artEl.innerHTML = `<div class="bar"><button class="btn" id="artBack"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg>${TX.backMap}</button><b>${esc(it.n)}</b></div><div class="aw"><p>${TX.loading}</p></div>`;
+  artEl.scrollTop = 0; setHash("more-" + id);
+  loadArt(id).then(A => {
+    if (artFor !== id) return;
+    A = Object.assign({}, A, { imgs: A.imgs.filter(i => (window.ART_IMG || {})[i.k]) });
+    if (!A.imgs.some(i => i.at === "hero")) { const p = A.imgs.find(i => ART_IMG[i.k].w >= ART_IMG[i.k].h); if (p) A.imgs = A.imgs.map(i => i === p ? Object.assign({}, i, { at: "hero" }) : i); }
+    const L = A[LANG] || A.ru, hero = A.imgs.find(i => i.at === "hero"), side = A.imgs.filter(i => i.at === "aside");
+    const at = n => A.imgs.filter(i => i.at === n).map(i => fig(i, (ART_IMG[i.k] || {}).h > (ART_IMG[i.k] || {}).w ? "tall" : "")).join("");
+    const rel = [...new Set(D.edges.filter(e => e[0] === id || e[1] === id).map(e => e[0] === id ? e[1] : e[0]))].filter(x => byId[x] && x !== "global");
+    const era = D.eras[eraOf(it.y0)].n;
+    const cred = A.imgs.map(i => ART_IMG[i.k]).filter(Boolean);
+    artEl.querySelector(".aw").outerHTML = `
+    ${hero ? `<figure class="ah"><img src="${imgSrc(hero.k)}" alt="${esc(hero[LANG])}"><figcaption>${esc(hero[LANG])}</figcaption></figure>` : ""}
+    <div class="aw">
+      <div class="atop"><div class="kick" style="--c:var(--${it.r})"><span class="dot"></span>${esc(REG[it.r].n)} · ${esc(era)} · ${esc(it.d)}</div><h1>${esc(L.title)}</h1><p class="sub">${esc(L.sub)}</p><p class="lede">${esc(L.lede)}</p></div>
+      <div class="ag">
+        <div class="amain">
+          ${L.sections.map((S2, i) => `<h2>${esc(S2.h)}</h2>${S2.p.map(p => `<p>${esc(p)}</p>`).join("")}${at(i)}`).join("")}
+          <h2>${TX.tline}</h2><ol class="atl">${L.tl.map(([y, t]) => `<li><b>${esc(y)}</b><span>${esc(t)}</span></li>`).join("")}</ol>
+          ${rel.length ? `<h2>${TX.related}</h2><div class="arel">${rel.map(goBtn).join("")}</div>` : ""}
+          ${cred.length ? `<div class="acr">${TX.credits}<ul>${cred.map(c => `<li><a href="${esc(c.src)}" target="_blank" rel="noopener">${esc(decodeURIComponent(c.src.split("File:")[1] || "").replace(/_/g, " "))}</a>${c.by ? " · " + esc(c.by) : ""} · ${esc(c.lic || "")}</li>`).join("")}</ul></div>` : ""}
+        </div>
+        <div class="aside"><div class="fbox"><h3>${TX.facts}</h3><dl>${L.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${side.map(i => fig(i)).join("")}</div></div>
+      </div>
+    </div>`;
+  }).catch(() => { if (artFor === id) artEl.querySelector(".aw").innerHTML = `<p>${TX.loadErr}</p>`; });
+}
+function closeArt(toCard) {
+  if (artEl.hidden) return; const id = artFor; artFor = null; artEl.hidden = true; artEl.innerHTML = "";
+  if (toCard && id) open({ t: "node", id }, false); else setHash(cur && cur.t === "node" ? cur.id : "");
+}
+document.addEventListener("click", e => {
+  const m = e.target.closest("[data-more]"); if (m) { openArt(m.dataset.more); return; }
+  if (e.target.closest("#artBack")) { closeArt(true); return; }
+  const g = e.target.closest("#art [data-go]"); if (g) { e.stopImmediatePropagation(); closeArt(false); open({ t: "node", id: g.dataset.go }); }
+}, true);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !artEl.hidden) closeArt(true); });
+
+function vCiv(it) {
+  const inc = [], out = [];
+  D.edges.forEach(([a, b, t, n]) => { if (b === it.id) inc.push([a, t, n]); if (a === it.id) out.push([b, t, n]); });
+  const lk = ([id, t, n]) => `<button class="lk" data-go="${id}">${sample(t).replace('style="--c:var(--ink)"', `style="--c:var(--${byId[id].r})"`)}<b>${dotOf(id)}${esc(byId[id].n)}</b><small>${TYPES[t]}${n ? " · " + esc(n) : ""}</small></button>`;
+  const ths = D.threads.filter(T => T.steps.some(s => s[0] === it.id));
+  const era = it.y0 < -10000 ? TX.oldest : D.eras[eraOf(it.y0)].n;
+  return `<div class="kick" style="--c:var(--${it.r})"><span class="dot"></span>${esc(REG[it.r].n)} · ${esc(era)}</div>
+  <h2>${esc(it.n)}</h2><div class="dates">${esc(it.d)}</div>
+  <p class="hook">${esc(it.hook)}</p>
+  <div style="--c:var(--${it.r})">
+  <h3>${TX.rise}</h3><p>${esc(it.rise)}</p>
+  <h3>${TX.made}</h3><ol>${it.made.map(m => `<li>${esc(m)}</li>`).join("")}</ol>
+  <h3>${esc(it.fq || TX.fall)}</h3><p>${esc(it.fall)}</p>
+  <h3>${TX.pass}</h3><p>${esc(it.pass)}</p></div>
+  ${ARTS.has(it.id) ? `<button class="more" data-more="${it.id}">${TX.more}<svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>` : ""}
+  <div class="trs">${Object.entries(D.traits).map(([key, [n]]) => `<span class="tg${it.tr.includes(key) ? " on" : ""}">${n}</span>`).join("")}</div>
+  ${inc.length ? `<h3>${TX.from}</h3>${inc.map(lk).join("")}` : ""}
+  ${out.length ? `<h3>${TX.to}</h3>${out.map(lk).join("")}` : ""}
+  ${ths.length ? `<h3>${TX.via}</h3><div class="gos">${ths.map(T => `<button class="go" data-th="${T.id}">${esc(T.n)}</button>`).join("")}</div>` : ""}`;
+}
+function vTurn(t) {
+  return `<div class="kick">${TX.turn} · ${esc(t.d)}</div><h2>${esc(t.n)}</h2>
+  <h3>${TX.what}</h3><p>${esc(t.what)}</p>
+  <h3>${TX.why}</h3><p>${esc(t.why)}</p>
+  <h3>${TX.chg}</h3><p>${esc(t.chg)}</p>
+  <h3>${TX.rel}</h3><div class="gos">${(t.rel || []).map(goBtn).join("")}</div>`;
+}
+function vThread(T) {
+  return `<div class="kick">${TX.thread}</div><h2>${esc(T.n)}</h2><p class="lead">${esc(T.d)}</p>
+  <ol class="steps">${T.steps.map((s, i) => `<li class="${s[2] === "-" ? "br" : ""}"><button data-go="${s[0]}"><span class="num">${i + 1}</span><b>${dotOf(s[0])}${esc(byId[s[0]].n)}</b><small>${s[2] === "-" ? TX.branch : ""}${esc(s[1])}</small></button></li>`).join("")}</ol>`;
+}
+function vWorld() {
+  const Y = S.year, e = eraOf(Y);
+  const alive = items.filter(it => it.kind === "civ" && it.id !== "global" && it.y0 <= Y && Y <= it.y1);
+  const tr = items.filter(it => it.kind === "turn" && it.y0 <= Y && Y <= it.y1);
+  return `<div class="kick">${TX.slice} · ${esc(D.eras[e].n)}</div><h2>${TX.worldIn}${esc(fmtY(Y))}</h2>
+  <p class="lead">${esc(ERADESC[e])}</p>
+  ${tr.length ? `<h3>${TX.turning}</h3><div class="gos">${tr.map(t => goBtn(t.id)).join("")}</div>` : ""}
+  <h3>${TX.coexist}${alive.length}</h3>
+  ${D.regions.map(rg => { const l = alive.filter(a => a.r === rg.id); return l.length ? `<h4>${esc(rg.n)}</h4><div class="gos">${l.map(a => goBtn(a.id)).join("")}</div>` : ""; }).join("")}`;
+}
+function render(v) {
+  if (v.t === "intro") pb.innerHTML = vIntro();
+  else if (v.t === "node") pb.innerHTML = byId[v.id].kind === "turn" ? vTurn(byId[v.id]) : vCiv(byId[v.id]);
+  else if (v.t === "thread") pb.innerHTML = vThread(TH[v.id]);
+  else if (v.t === "world") pb.innerHTML = vWorld();
+}
+function setHash(h) { if (location.hash.slice(1) !== h) history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); }
+function open(v, push = true) {
+  if (push && cur) stack.push(cur);
+  cur = v; const wasHidden = panel.hidden; panel.hidden = false;
+  if (v.t === "node") { if (S.thread && !TH[S.thread].steps.some(s => s[0] === v.id)) S.thread = null; S.sel = v.id; }
+  else if (v.t === "thread") { S.thread = v.id; S.sel = null; }
+  else S.sel = null;
+  if (v.t === "intro") S.thread = null;
+  document.querySelectorAll("#threads .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.th === S.thread)));
+  render(v); panel.scrollTop = 0; $("#pback").style.visibility = stack.length ? "visible" : "hidden";
+  setHash(v.t === "node" ? v.id : v.t === "thread" ? "thread-" + v.id : "");
+  refresh();
+  if (v.t === "node") focusOn(v.id);
+  else if (v.t === "thread") focusSet(TH[v.id].steps.map(s => s[0]));
+  else if (wasHidden && !touched) fit(true);
+}
+function close() { panel.hidden = true; stack = []; cur = null; S.sel = null; S.thread = null; document.querySelectorAll("#threads .chip").forEach(c => c.setAttribute("aria-pressed", "false")); setHash(""); refresh(); }
+$("#pclose").onclick = close;
+$("#pback").onclick = () => { const v = stack.pop(); if (v) open(v, false); };
+$("#how").onclick = () => open({ t: "intro" });
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]"); if (g && !g.closest("#map")) { open({ t: "node", id: g.dataset.go }); return; }
+  const t = e.target.closest("[data-th]"); if (t) { if (t.classList.contains("chip") && S.thread === t.dataset.th) close(); else open({ t: "thread", id: t.dataset.th }); }
+});
+$("#threads").insertAdjacentHTML("beforeend", D.threads.map(T => `<button class="chip" data-th="${T.id}" aria-pressed="false">${esc(T.n)}</button>`).join(""));
+
+/* ── мышь и касания ── */
+const ptrs = new Map(); let downT = null, moved = 0, pinch = null;
+svg.addEventListener("pointerdown", e => {
+  svg.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 1) { downT = e.target.closest("[data-id]"); moved = 0; } else { downT = null; }
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; }
+  cancelAnimationFrame(anim); svg.classList.add("drag");
+});
+svg.addEventListener("pointermove", e => {
+  if (!ptrs.has(e.pointerId)) { const n = e.target.closest(".n"); const id = n ? n.dataset.id : null; if (id !== S.hover) { S.hover = id; relabel(); } return; }
+  const prev = ptrs.get(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  const r = svg.getBoundingClientRect();
+  if (ptrs.size === 1) { const dx = e.clientX - prev[0], dy = e.clientY - prev[1]; moved += Math.abs(dx) + Math.abs(dy); if (moved > 6) { tx += dx; ty += dy; touched = true; apply(); } }
+  else if (ptrs.size === 2 && pinch) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; tx += m[0] - pinch.m[0]; ty += m[1] - pinch.m[1]; zoomAt(m[0] - r.left, m[1] - r.top, d / pinch.d); pinch = { d, m }; moved = 99; touched = true; }
+});
+const up = e => {
+  if (!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId);
+  if (ptrs.size < 2) pinch = null;
+  if (!ptrs.size) { svg.classList.remove("drag"); if (moved <= 6 && downT && e.type === "pointerup") { const id = downT.dataset.id; if (S.sel === id) close(); else open({ t: "node", id }); } downT = null; }
+};
+svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
+svg.addEventListener("pointerleave", () => { if (S.hover) { S.hover = null; relabel(); } });
+svg.addEventListener("wheel", e => { e.preventDefault(); const r = svg.getBoundingClientRect(); touched = true; zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016))); }, { passive: false });
+const zc = f => { const v = vis(); touched = true; const nk = Math.min(zmax(), Math.max(kmin, k * f)); go(nk, v.cx - (v.cx - tx) * nk / k, v.cy - (v.cy - ty) * nk / k, true); };
+$("#zin").onclick = () => zc(1.5); $("#zout").onclick = () => zc(1 / 1.5); $("#zfit").onclick = () => { touched = false; fit(true); };
+
+/* ── переключение вида ── */
+const VS = { circle: null, map: null };
+function setMode(m, first) {
+  if (m === MODE && !first) return;
+  if (m === "map" && !G) return;
+  stopPlay();
+  VS[MODE] = { k, tx, ty, touched };
+  MODE = m;
+  try { localStorage.setItem("civ-mode", m); } catch (e) {}
+  const map = m === "map";
+  document.body.classList.toggle("mode-map", map);
+  $("#vp").style.display = map ? "none" : ""; $("#gvp").style.display = map ? "" : "none";
+  vp = map ? $("#gvp") : $("#vp"); scaled = map ? mscaled : cscaled;
+  items.forEach(it => { it.pos = map ? it.mpos : it.cpos; it.el = map ? it.mel : it.cel; });
+  document.querySelectorAll("#mode button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === m)));
+  svg.setAttribute("aria-label", map ? TX.geoAria : TX.mapAria);
+  if (map && S.year == null) { const v = (rOf(100) - 70) / (RMAX - 70) * 1000; yr.value = v; setYear(v); }
+  const st = VS[m];
+  if (st && st.touched) { k = st.k; tx = st.tx; ty = st.ty; touched = true; } else { touched = false; fit(false); }
+  measure(); refresh();
+  if (cur && cur.t === "node" && byId[cur.id].pos && !(st && st.touched)) focusOn(cur.id);
+}
+$("#mode").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) setMode(b.dataset.m); });
+
+/* ── поиск ── */
+const q = $("#q"), res = $("#res"); let hits = [], hi = 0;
+const norm = s => s.toLowerCase().replace(/ё/g, "е");
+function showRes() {
+  const v = norm(q.value.trim()); if (!v) { res.hidden = true; return; }
+  hits = items.filter(it => norm(it.n).includes(v)).slice(0, 8); hi = 0;
+  res.innerHTML = hits.length ? hits.map((it, i) => `<button data-go="${it.id}" class="${i ? "" : "on"}">${dotOf(it.id)}<span>${esc(it.n)}</span><small>${esc(it.kind === "turn" ? TX.turnWord : REG[it.r].n)}</small></button>`).join("") : `<button disabled>${TX.none}</button>`;
+  res.hidden = false;
+}
+q.addEventListener("input", showRes);
+q.addEventListener("keydown", e => {
+  if (e.key === "Escape") { q.value = ""; res.hidden = true; }
+  if (!hits.length) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); hi = (hi + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length; [...res.children].forEach((b, i) => b.classList.toggle("on", i === hi)); }
+  if (e.key === "Enter") { open({ t: "node", id: hits[hi].id }); res.hidden = true; q.blur(); }
+});
+res.addEventListener("click", () => { res.hidden = true; q.value = ""; });
+document.addEventListener("pointerdown", e => { if (!e.target.closest(".search")) res.hidden = true; });
+
+/* ── время ── */
+const yr = $("#yr"); let pv = 1000, playing = false, praf = 0;
+function setYear(v) {
+  pv = v; const r = 70 + v / 1000 * (RMAX - 70), y = Math.round(yOf(r));
+  S.year = y; $("#all").setAttribute("aria-pressed", "false");
+  ringEl.style.display = ""; ringEl.firstChild.setAttribute("r", r);
+  ringLab.pos = [0, -r]; ringLab.el.style.display = ""; ringLab.el.querySelector("text").textContent = fmtY(y);
+  const e = eraOf(y), n = items.filter(it => it.kind === "civ" && it.id !== "global" && it.y0 <= y && y <= it.y1).length;
+  $("#ytxt").textContent = fmtY(y); $("#etxt").textContent = `${D.eras[e].n} · ${TX.simul}: ${n}`;
+  if (cur && cur.t === "world") render(cur);
+  refresh();
+}
+function allEras() { stopPlay(); S.year = null; ringEl.style.display = "none"; ringLab.el.style.display = "none"; $("#all").setAttribute("aria-pressed", "true"); $("#ytxt").textContent = TX.all; $("#etxt").textContent = TX.hint; yr.value = 1000; pv = 1000; refresh(); }
+yr.addEventListener("input", () => { stopPlay(); setYear(+yr.value); });
+$("#all").onclick = allEras;
+$("#world").onclick = () => { if (S.year == null) setYear(+yr.value >= 1000 ? 600 : +yr.value); if (yr.value != Math.round(pv)) yr.value = pv; open({ t: "world" }); };
+const playIco = '<svg viewBox="0 0 16 16"><path d="M3 1.5v13L14 8z"/></svg>', pauseIco = '<svg viewBox="0 0 16 16"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>';
+function stopPlay() { playing = false; cancelAnimationFrame(praf); $("#play").innerHTML = playIco; $("#play").setAttribute("aria-label", TX.play); }
+$("#play").onclick = () => {
+  if (playing) { stopPlay(); return; }
+  if (S.year == null || pv >= 1000) pv = 0;
+  playing = true; $("#play").innerHTML = pauseIco; $("#play").setAttribute("aria-label", TX.pause);
+  let last = performance.now();
+  const step = t => { pv = Math.min(1000, pv + (t - last) * 1000 / 45000); last = t; yr.value = pv; setYear(pv); if (pv >= 1000) { stopPlay(); return; } if (playing) praf = requestAnimationFrame(step); };
+  praf = requestAnimationFrame(step);
+};
+
+/* ── старт ── */
+function fromHash() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h.startsWith("more-") && ARTS.has(h.slice(5))) { open({ t: "node", id: h.slice(5) }, false); openArt(h.slice(5)); return true; }
+  if (!artEl.hidden) closeArt(false);
+  if (h.startsWith("thread-") && TH[h.slice(7)]) { open({ t: "thread", id: h.slice(7) }, false); return true; }
+  if (byId[h]) { open({ t: "node", id: h }, false); return true; }
+  return false;
+}
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h.startsWith("more-") ? artFor !== h.slice(5) : !artEl.hidden || !cur || (cur.id !== h && "thread-" + cur.id !== h)) fromHash(); });
+let lastSz = ""; const ro = new ResizeObserver(() => { const sz = stage.clientWidth + "x" + stage.clientHeight; if (sz === lastSz) return; lastSz = sz; if (!touched) fit(false); else apply(); }); ro.observe(stage); lastSz = stage.clientWidth + "x" + stage.clientHeight;
+fit(false);
+{ let m = null; try { m = localStorage.getItem("civ-mode"); } catch (e) {} if (m === "map") setMode("map", true); }
+if (!fromHash() && desk()) open({ t: "intro" }, false);
+document.fonts && document.fonts.ready.then(() => { measure(); relabel(); });
+}
+</script>
+</body>
+</html>
