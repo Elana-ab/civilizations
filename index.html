@@ -305,6 +305,13 @@ button.stg:hover{background:color-mix(in srgb,var(--c) 14%,transparent)}
 .sgrp{display:grid;gap:8px;margin:10px 0 14px;justify-items:start}
 #pb h4{margin:12px 0 6px;font-size:13px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .kick .dot.s-fight,.kick .dot.s-trade,.kick .dot.s-invent,.kick .dot.s-protected{background:var(--c)}
+.gsub{font-size:11.5px;color:var(--mute);margin-left:2px}
+.nat-big{margin-top:14px}
+.nat-big .stg{margin-bottom:2px}
+body.civ-hi .rs:not(.hi){opacity:.35}
+body.civ-hi .rt:not(.hi) .rtl{opacity:.3}
+.rs.hi .rb{transform:scale(1.3);stroke-width:2.8}
+.rt.hi .rtl{stroke-width:3.4;opacity:1}
 @media(prefers-reduced-motion:reduce){.e,.n{transition:none}}
 </style>
 </head>
@@ -627,6 +634,7 @@ const RX = {
   stD: { fight: "Взять силой то, чего нет: землю, металлы, пастбища, людей.", trade: "Обменять своё лишнее на чужое: стать посредником между мирами.", invent: "Придумать, как выжить там, где природа скупа: каналы, террасы, новые орудия.", protected: "Горы, пустыня или море защищали, и можно было жить, почти не воюя." },
   stW: { fight: "Когда своя земля бедна или тесна, а рядом богатые соседи. Когда есть то, что даёт силу: кони, железо, сильная армия.", trade: "Когда цивилизация стоит на перекрёстке: у моря, на перевале, у края пустыни. Или когда у неё есть редкий товар, нужный всем.", invent: "Когда природа даёт шанс, но требует труда: река разливается не вовремя, мало дождей, крутые склоны, ночные морозы.", protected: "Когда горы, пустыня или море отделяют от врагов, а своя земля кормит." },
   stP: { fight: "Война кормит, пока есть кого покорять. Когда завоевания останавливаются, огромная армия становится бременем, и империя начинает трещать.", trade: "Торговец зависит от путей. Если пути уходят, как после открытия океанских маршрутов, богатство уходит вместе с ними.", invent: "Сложные системы — каналы, террасы, плотины — требуют порядка. Если рушится власть, рушатся и они.", protected: "Защита расслабляет. Закрытый мир может отстать и проиграть, когда враг всё-таки приходит." },
+  cLands: "Ландшафты", cRes: "Ресурсы, которыми пользовалась", cRoutes: "Торговые пути", cPats: "В каких закономерностях", cNone: "Для этой цивилизации ресурсы на карте не отмечены.", cFull: "Полная карточка — в видах «Круг» и «Карта».",
   stWhen: "Когда её выбирают", stPrice: "Цена этой стратегии", stCivs: "Цивилизации с этой стратегией", stHint: "Нажмите на стратегию: на карте останутся только её цивилизации.",
   nat: "Природа и ресурсы", had: "Было", lacked: "Не хватало", strategy: "Главная стратегия",
   land: "Ландшафт", gave: "Что давала земля", lackedL: "Чего не хватало", life: "Как здесь жили", civsHere: "Цивилизации этих мест", resHere: "Ресурсы этих мест",
@@ -635,7 +643,7 @@ const RX = {
   legend: "Легенда", layers: "Слои", L: { bio: "Ландшафты", riv: "Реки", lands: "Области", res: "Ресурсы", rt: "Пути", st: "Стратегии" },
   mv: { camel: "Караваны верблюдов", ship: "Морские корабли", boat: "Речные и прибрежные суда", porter: "Носильщики и вьючные животные", llama: "Караваны лам", canoe: "Каноэ с балансиром" },
   more: "Нажмите — подробнее",
-  rt: { copper: "медь", tin: "олово", lapis: "лазурит", iron: "железо", gold: "золото", silver: "серебро", salt: "соль", incense: "ладан", spice: "пряности", silk: "шёлк", tea: "чай", jade: "нефрит", obsidian: "обсидиан", cedar: "кедр", cacao: "какао", furs: "меха", sugar: "сахар", oil: "нефть", coal: "уголь", cotton: "хлопок", amber: "янтарь", horses: "кони" },
+  rt: { copper: "медь", tin: "олово", lapis: "лазурит", iron: "железо", gold: "золото", silver: "серебро", salt: "соль", incense: "ладан", spice: "пряности", silk: "шёлк", tea: "чай", jade: "нефрит", obsidian: "обсидиан", cedar: "кедр", cacao: "какао", furs: "меха", sugar: "сахар", oil: "нефть", coal: "уголь", cotton: "хлопок", amber: "янтарь", horses: "кони", rare: "редкоземельные металлы" },
   use: "<b>Ресурсы</b> — третий вид: природа под цивилизациями. Ландшафты, реки, ресурсы и торговые пути с караванами; кружки окрашены по главной стратегии: воевать, торговать, изобретать или жить под защитой природы. Наверху — пять закономерностей." },
  en: { pats: "Patterns:", patsAria: "Patterns", geoAria: "Resource map: landscapes, rivers, resources and trade routes", view: "Resources and nature",
   lead: "Why did some peoples fight, others trade, and others invent? Often the answer lies in the land under their feet: what it gave and what it lacked.",
@@ -647,6 +655,7 @@ const RX = {
   stD: { fight: "Take by force what you lack: land, metals, pasture, people.", trade: "Swap your surplus for what others have: become the go-between of worlds.", invent: "Work out how to live where nature is stingy: canals, terraces, new tools.", protected: "Mountains, desert or sea kept enemies away, so people could live with little war." },
   stW: { fight: "When your own land is poor or cramped and your neighbours are rich. When you have what gives strength: horses, iron, a strong army.", trade: "When a civilization stands at a crossroads: by the sea, at a mountain pass, on the edge of a desert. Or when it owns a rare good that everyone wants.", invent: "When nature gives a chance but demands work: the river floods at the wrong time, rain is scarce, slopes are steep, nights are frosty.", protected: "When mountains, desert or sea keep enemies away, and the land feeds its people." },
   stP: { fight: "War pays while there is someone left to conquer. When conquest stops, a huge army becomes a burden and the empire starts to crack.", trade: "A trader depends on routes. When the routes move away, as they did after the ocean routes opened, the wealth moves with them.", invent: "Complex systems such as canals, terraces and dams need order. When power collapses, they collapse too.", protected: "Protection makes people comfortable. A closed world can fall behind and lose when an enemy does arrive." },
+  cLands: "Landscapes", cRes: "Resources it used", cRoutes: "Trade routes", cPats: "Patterns it belongs to", cNone: "No resources are marked on the map for this civilization.", cFull: "The full card is in the Circle and Map views.",
   stWhen: "When it is chosen", stPrice: "The price of this strategy", stCivs: "Civilizations with this strategy", stHint: "Tap a strategy: only its civilizations stay on the map.",
   nat: "Nature and resources", had: "Had", lacked: "Lacked", strategy: "Main strategy",
   land: "Landscape", gave: "What the land gave", lackedL: "What it lacked", life: "How people lived", civsHere: "Civilizations of this land", resHere: "Resources here",
@@ -655,7 +664,7 @@ const RX = {
   legend: "Legend", layers: "Layers", L: { bio: "Landscapes", riv: "Rivers", lands: "Areas", res: "Resources", rt: "Routes", st: "Strategies" },
   mv: { camel: "Camel caravans", ship: "Sea-going ships", boat: "River and coastal boats", porter: "Porters and pack animals", llama: "Llama caravans", canoe: "Outrigger canoes" },
   more: "Tap for more",
-  rt: { copper: "copper", tin: "tin", lapis: "lapis lazuli", iron: "iron", gold: "gold", silver: "silver", salt: "salt", incense: "incense", spice: "spices", silk: "silk", tea: "tea", jade: "jade", obsidian: "obsidian", cedar: "cedar", cacao: "cacao", furs: "furs", sugar: "sugar", oil: "oil", coal: "coal", cotton: "cotton", amber: "amber", horses: "horses" },
+  rt: { copper: "copper", tin: "tin", lapis: "lapis lazuli", iron: "iron", gold: "gold", silver: "silver", salt: "salt", incense: "incense", spice: "spices", silk: "silk", tea: "tea", jade: "jade", obsidian: "obsidian", cedar: "cedar", cacao: "cacao", furs: "furs", sugar: "sugar", oil: "oil", coal: "coal", cotton: "cotton", amber: "amber", horses: "horses", rare: "rare earth metals" },
   use: "<b>Resources</b> is the third view: the nature beneath civilizations. Landscapes, rivers, resources and trade routes with moving caravans; circles are coloured by main strategy: fight, trade, invent or live protected by nature. The five patterns are at the top." }
 }[LANG];
 TX.res = LANG === "en" ? "Resources" : "Ресурсы";
@@ -663,7 +672,7 @@ TX.uses.splice(Math.min(TX.uses.length, 3), 0, RX.use);
 document.querySelectorAll("#mode button").forEach(b => b.textContent = TX[b.dataset.m]);
 const STRAT = ["fight", "trade", "invent", "protected"];
 const PAT = {}, LAND = {}, RSO = {}, RTE = {};
-const RTYPE = { copper: ["metal", "#b8693a"], tin: ["metal", "#9aa6ad"], iron: ["metal", "#5d5f66"], gold: ["metal", "#d9a514"], silver: ["metal", "#c3ccd4"], lapis: ["gem", "#2c4fb3"], jade: ["gem", "#3f9a6a"], obsidian: ["gem", "#2b2630"], amber: ["gem", "#e0901c"], salt: ["salt", "#f6f3ec"], incense: ["smoke", "#c9a36b"], spice: ["smoke", "#b5452b"], silk: ["cloth", "#c2477c"], cotton: ["cloth", "#eee9dc"], tea: ["leaf", "#5c8a2e"], cacao: ["leaf", "#7a4a2a"], sugar: ["leaf", "#a7c25a"], cedar: ["log", "#7a5230"], furs: ["fur", "#8a5a32"], oil: ["drop", "#1f1a17"], coal: ["lump", "#35312e"], horses: ["horse", "#8a5c34"] };
+const RTYPE = { copper: ["metal", "#b8693a"], tin: ["metal", "#9aa6ad"], iron: ["metal", "#5d5f66"], gold: ["metal", "#d9a514"], silver: ["metal", "#c3ccd4"], lapis: ["gem", "#2c4fb3"], jade: ["gem", "#3f9a6a"], obsidian: ["gem", "#2b2630"], amber: ["gem", "#e0901c"], salt: ["salt", "#f6f3ec"], incense: ["smoke", "#c9a36b"], spice: ["smoke", "#b5452b"], silk: ["cloth", "#c2477c"], cotton: ["cloth", "#eee9dc"], tea: ["leaf", "#5c8a2e"], cacao: ["leaf", "#7a4a2a"], sugar: ["leaf", "#a7c25a"], cedar: ["log", "#7a5230"], furs: ["fur", "#8a5a32"], oil: ["drop", "#1f1a17"], coal: ["lump", "#35312e"], horses: ["horse", "#8a5c34"], rare: ["gem", "#5f7fa8"] };
 const GLYPH = {
   metal: '<path d="M-6 3l2-6h8l2 6z"/>',
   gem: '<path d="M-5-1l2-3h6l2 3-5 6z"/>',
@@ -756,6 +765,23 @@ function natHTML(id) {
   const L = p[LANG];
   return `<h3>${RX.nat}</h3><div class="nat">${stTag(p.s)}<p><b>${RX.had}:</b> ${esc(L.had)}</p><p><b>${RX.lacked}:</b> ${esc(L.lacked)}</p><p>${esc(L.why)}</p></div>`;
 }
+function vCivRes(it) {
+  const p = R.prof[it.id], L = p && p[LANG], id = it.id;
+  const era = it.y0 < -10000 ? TX.oldest : D.eras[eraOf(it.y0)].n;
+  const lands = R.lands.filter(l => { if (l.c.includes(id)) return true; const el = it.mpos && document.querySelector(`#rland [data-land="${l.id}"]`); try { return !!el && el.isPointInFill(new DOMPoint(it.mpos[0], it.mpos[1])); } catch (e) { return false; } });
+  const rs = R.res.filter(r => r.c.includes(id)), rts = R.routes.filter(r => r.c.includes(id)), pats = R.pats.filter(q => q.c.includes(id));
+  const btn = (attr, o, sub) => `<button class="go" ${attr}>${esc(o.n[LANG])}${sub ? `<small class="gsub">${esc(sub)}</small>` : ""}</button>`;
+  return `<div class="kick" style="--c:var(--${it.r})"><span class="dot"></span>${esc(REG[it.r].n)} · ${esc(era)}</div>
+  <h2>${esc(it.n)}</h2><div class="dates">${esc(it.d)}</div>
+  ${p ? `<div class="nat nat-big">${stTag(p.s)}<p><b>${RX.had}:</b> ${esc(L.had)}</p><p><b>${RX.lacked}:</b> ${esc(L.lacked)}</p><p>${esc(L.why)}</p></div>` : ""}
+  ${lands.length ? `<h3>${RX.cLands}</h3><div class="gos">${lands.map(l => btn(`data-lnd="${l.id}"`, l)).join("")}</div>` : ""}
+  ${rs.length ? `<h3>${RX.cRes}</h3><div class="gos">${rs.map(r => btn(`data-rso="${r.id}"`, r, RX.rt[r.t])).join("")}</div>` : ""}
+  ${rts.length ? `<h3>${RX.cRoutes}</h3><div class="gos">${rts.map(r => btn(`data-rte="${r.id}"`, r, fmtY(r.y0) + " — " + fmtY(r.y1))).join("")}</div>` : ""}
+  ${!rs.length && !rts.length ? `<p class="cav">${RX.cNone}</p>` : ""}
+  ${pats.length ? `<h3>${RX.cPats}</h3><div class="gos">${pats.map(q => `<button class="go" data-pat="${q.id}">${esc(q.n[LANG])}</button>`).join("")}</div>` : ""}
+  ${ARTS.has(id) ? `<button class="more" data-more="${id}">${TX.more}<svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>` : ""}
+  <p class="cav">${RX.cFull}</p>`;
+}
 function vRIntro() {
   return `<div class="kick">${TX.res}</div><h2>${RX.view}</h2><p class="lead">${RX.lead}</p>
   <h3>${RX.read}</h3><ul>${RX.reads.map(l => `<li>${l}</li>`).join("")}</ul>
@@ -808,6 +834,10 @@ function rRefresh() {
   document.querySelectorAll("#rland .ld, #rlab .ll").forEach(e => e.classList.toggle("sel", !!cur && cur.t === "land" && cur.id === e.dataset.land));
   document.querySelectorAll("#rres .rs").forEach(e => e.classList.toggle("sel", !!cur && cur.t === "rs" && cur.id === e.dataset.rs));
   document.querySelectorAll("#rrt .rt").forEach(e => e.classList.toggle("sel", !!cur && cur.t === "route" && cur.id === e.dataset.rt));
+  const cid = cur && cur.t === "node" && MODE === "res" ? cur.id : null;
+  document.querySelectorAll("#rres .rs").forEach(e => e.classList.toggle("hi", !!cid && RSO[e.dataset.rs].c.includes(cid)));
+  document.querySelectorAll("#rrt .rt").forEach(e => e.classList.toggle("hi", !!cid && RTE[e.dataset.rt].c.includes(cid)));
+  document.body.classList.toggle("civ-hi", !!cid);
 }
 
 function vIntro() {
@@ -924,7 +954,7 @@ function vWorld() {
 }
 function render(v) {
   if (v.t === "intro") pb.innerHTML = vIntro();
-  else if (v.t === "node") pb.innerHTML = byId[v.id].kind === "turn" ? vTurn(byId[v.id]) : vCiv(byId[v.id]);
+  else if (v.t === "node") pb.innerHTML = byId[v.id].kind === "turn" ? vTurn(byId[v.id]) : MODE === "res" && R ? vCivRes(byId[v.id]) : vCiv(byId[v.id]);
   else if (v.t === "thread") pb.innerHTML = vThread(TH[v.id]);
   else if (v.t === "world") pb.innerHTML = vWorld();
   else if (v.t === "rintro") pb.innerHTML = vRIntro();
@@ -965,6 +995,8 @@ document.addEventListener("click", e => {
   const sb = e.target.closest("[data-strat]"); if (sb) { if (S.strat === sb.dataset.strat && cur && cur.t === "strat") close(); else { if (MODE !== "res") setMode("res"); open({ t: "strat", id: sb.dataset.strat }); } return; }
   const pt = e.target.closest("[data-pat]"); if (pt) { if (pt.classList.contains("chip") && S.pat === pt.dataset.pat) close(); else open({ t: "pat", id: pt.dataset.pat }); return; }
   const ro = e.target.closest("[data-rso]"); if (ro) { open({ t: "rs", id: ro.dataset.rso }); return; }
+  const rl = e.target.closest("[data-lnd]"); if (rl) { open({ t: "land", id: rl.dataset.lnd }); return; }
+  const rr = e.target.closest("[data-rte]"); if (rr) { open({ t: "route", id: rr.dataset.rte }); return; }
   const t = e.target.closest("[data-th]"); if (t) { if (t.classList.contains("chip") && S.thread === t.dataset.th) close(); else open({ t: "thread", id: t.dataset.th }); }
 });
 $("#threads").insertAdjacentHTML("beforeend", D.threads.map(T => `<button class="chip" data-th="${T.id}" aria-pressed="false">${esc(T.n)}</button>`).join(""));
@@ -1026,6 +1058,7 @@ function setMode(m, first) {
   if (shared) { /* та же проекция: оставляем вид */ }
   else if (st && st.touched) { k = st.k; tx = st.tx; ty = st.ty; touched = true; } else { touched = false; fit(false); }
   measure(); refresh();
+  if (cur && cur.t === "node") render(cur);
   if (m === "res" && !first && (!cur || cur.t === "intro")) open({ t: "rintro" }, false);
   if (cur && cur.t === "node" && byId[cur.id].pos && !(st && st.touched) && !shared) focusOn(cur.id);
 }
