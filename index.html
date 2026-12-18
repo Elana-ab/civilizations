@@ -296,6 +296,15 @@ body.mode-res #threads .chip[data-th]{display:none}
 .mvw svg{width:40px;height:36px;flex:none}
 @media(max-width:640px){#rleg{max-width:calc(100% - 84px);left:68px;bottom:12px}}
 @media(prefers-reduced-motion:reduce){.rvf,.rs .sp{animation:none}.rs .sp{opacity:0}}
+#rleg .sts button{display:flex;align-items:center;gap:7px;min-height:30px;padding:0 8px;margin:0 -8px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+#rleg .sts button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+#rleg .sts button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#rleg .hint{margin:2px 0 6px;font-style:italic}
+button.stg{background:none;cursor:pointer;font:inherit;font-size:13px;min-height:30px}
+button.stg:hover{background:color-mix(in srgb,var(--c) 14%,transparent)}
+.sgrp{display:grid;gap:8px;margin:10px 0 14px;justify-items:start}
+#pb h4{margin:12px 0 6px;font-size:13px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.kick .dot.s-fight,.kick .dot.s-trade,.kick .dot.s-invent,.kick .dot.s-protected{background:var(--c)}
 @media(prefers-reduced-motion:reduce){.e,.n{transition:none}}
 </style>
 </head>
@@ -562,7 +571,7 @@ function relabel() {
 }
 
 /* ── состояние ── */
-const S = { sel: null, thread: null, year: null, hover: null, pat: null };
+const S = { sel: null, thread: null, year: null, hover: null, pat: null, strat: null };
 const TH = {}; D.threads.forEach(t => TH[t.id] = t);
 function threadLinks(t) { const out = []; t.steps.forEach((s, i) => { const from = s[2] === "-" ? null : (s[2] || (i ? t.steps[i - 1][0] : null)); if (from) out.push([from, s[0]]); }); return out; }
 function refresh() {
@@ -570,7 +579,7 @@ function refresh() {
   if (S.sel) { foc.add(S.sel); D.edges.forEach(([a, b], i) => { if (a === S.sel || b === S.sel) { foc.add(a); foc.add(b); hot.add(i); } }); (byId[S.sel].rel || []).forEach(x => foc.add(x)); }
   const T = S.thread && TH[S.thread];
   if (T) T.steps.forEach(s => foc.add(s[0]));
-  const PG = S.pat && PAT[S.pat] ? PAT[S.pat].c : null;
+  const PG = grp();
   if (PG) PG.forEach(x => foc.add(x));
   items.forEach(it => {
     let dim = false;
@@ -616,6 +625,9 @@ const RX = {
   note: "Карта упрощена: границы ландшафтов и места ресурсов показаны приблизительно, а стратегия — это главный путь цивилизации, но не единственный. Природа не решает судьбу: она задаёт условия, а выбор делают люди.",
   st: { fight: "Воевать", trade: "Торговать", invent: "Изобретать", protected: "Под защитой природы" },
   stD: { fight: "Взять силой то, чего нет: землю, металлы, пастбища, людей.", trade: "Обменять своё лишнее на чужое: стать посредником между мирами.", invent: "Придумать, как выжить там, где природа скупа: каналы, террасы, новые орудия.", protected: "Горы, пустыня или море защищали, и можно было жить, почти не воюя." },
+  stW: { fight: "Когда своя земля бедна или тесна, а рядом богатые соседи. Когда есть то, что даёт силу: кони, железо, сильная армия.", trade: "Когда цивилизация стоит на перекрёстке: у моря, на перевале, у края пустыни. Или когда у неё есть редкий товар, нужный всем.", invent: "Когда природа даёт шанс, но требует труда: река разливается не вовремя, мало дождей, крутые склоны, ночные морозы.", protected: "Когда горы, пустыня или море отделяют от врагов, а своя земля кормит." },
+  stP: { fight: "Война кормит, пока есть кого покорять. Когда завоевания останавливаются, огромная армия становится бременем, и империя начинает трещать.", trade: "Торговец зависит от путей. Если пути уходят, как после открытия океанских маршрутов, богатство уходит вместе с ними.", invent: "Сложные системы — каналы, террасы, плотины — требуют порядка. Если рушится власть, рушатся и они.", protected: "Защита расслабляет. Закрытый мир может отстать и проиграть, когда враг всё-таки приходит." },
+  stWhen: "Когда её выбирают", stPrice: "Цена этой стратегии", stCivs: "Цивилизации с этой стратегией", stHint: "Нажмите на стратегию: на карте останутся только её цивилизации.",
   nat: "Природа и ресурсы", had: "Было", lacked: "Не хватало", strategy: "Главная стратегия",
   land: "Ландшафт", gave: "Что давала земля", lackedL: "Чего не хватало", life: "Как здесь жили", civsHere: "Цивилизации этих мест", resHere: "Ресурсы этих мест",
   rsK: "Ресурс", rsUsed: "Кто пользовался", rtK: "Торговый путь", rtWho: "Кто вёз", rtCivs: "Кто участвовал",
@@ -633,6 +645,9 @@ const RX = {
   note: "The map is simplified: landscape borders and resource sites are approximate, and a strategy is a civilization's main path, not its only one. Nature doesn't decide fate: it sets the conditions, and people make the choices.",
   st: { fight: "Fight", trade: "Trade", invent: "Invent", protected: "Protected by nature" },
   stD: { fight: "Take by force what you lack: land, metals, pasture, people.", trade: "Swap your surplus for what others have: become the go-between of worlds.", invent: "Work out how to live where nature is stingy: canals, terraces, new tools.", protected: "Mountains, desert or sea kept enemies away, so people could live with little war." },
+  stW: { fight: "When your own land is poor or cramped and your neighbours are rich. When you have what gives strength: horses, iron, a strong army.", trade: "When a civilization stands at a crossroads: by the sea, at a mountain pass, on the edge of a desert. Or when it owns a rare good that everyone wants.", invent: "When nature gives a chance but demands work: the river floods at the wrong time, rain is scarce, slopes are steep, nights are frosty.", protected: "When mountains, desert or sea keep enemies away, and the land feeds its people." },
+  stP: { fight: "War pays while there is someone left to conquer. When conquest stops, a huge army becomes a burden and the empire starts to crack.", trade: "A trader depends on routes. When the routes move away, as they did after the ocean routes opened, the wealth moves with them.", invent: "Complex systems such as canals, terraces and dams need order. When power collapses, they collapse too.", protected: "Protection makes people comfortable. A closed world can fall behind and lose when an enemy does arrive." },
+  stWhen: "When it is chosen", stPrice: "The price of this strategy", stCivs: "Civilizations with this strategy", stHint: "Tap a strategy: only its civilizations stay on the map.",
   nat: "Nature and resources", had: "Had", lacked: "Lacked", strategy: "Main strategy",
   land: "Landscape", gave: "What the land gave", lackedL: "What it lacked", life: "How people lived", civsHere: "Civilizations of this land", resHere: "Resources here",
   rsK: "Resource", rsUsed: "Who used it", rtK: "Trade route", rtWho: "Carried by", rtCivs: "Who took part",
@@ -716,7 +731,7 @@ if (R && G) {
   const L = RX.L, sw = { bio: '<i class="sw sw-bio"></i>', riv: '<i class="sw sw-riv"></i>', lands: '<i class="sw sw-lands"></i>', res: '<i class="sw sw-res"></i>', rt: '<i class="sw sw-rt"></i>', st: '<i class="sw sw-st"></i>' };
   $("#stage").insertAdjacentHTML("beforeend", `<div id="rleg" hidden><details${innerWidth >= 700 ? " open" : ""}><summary>${RX.legend}</summary>
     <div class="lys">${Object.keys(L).map(k => `<button data-ly="${k}" aria-pressed="true">${sw[k]}${esc(L[k])}</button>`).join("")}</div>
-    <div class="sts">${STRAT.map(s => `<span><span class="dot s-${s}"></span>${esc(RX.st[s])}</span>`).join("")}</div>
+    <div class="sts">${STRAT.map(s => `<button data-strat="${s}" aria-pressed="false"><span class="dot s-${s}"></span>${esc(RX.st[s])}</button>`).join("")}</div><p class="hint">${esc(RX.stHint)}</p>
     <p>${esc(RX.noteS)}</p></details></div><div id="rtip" hidden></div>`);
   $("#rleg").addEventListener("click", e => { const b = e.target.closest("[data-ly]"); if (!b) return; const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); document.body.classList.toggle("rh-" + b.dataset.ly, !on); });
 }
@@ -733,7 +748,9 @@ function rHover(e) {
   rTip.style.transform = `translate(${x}px,${y > r.height - 80 ? y - 90 : y}px)`;
 }
 const civBtns = ids => `<div class="gos">${ids.filter(x => byId[x]).map(goBtn).join("")}</div>`;
-const stTag = s => `<span class="stg s-${s}"><span class="dot"></span>${esc(RX.st[s])}</span>`;
+const stTag = s => `<button class="stg s-${s}" data-strat="${s}"><span class="dot"></span>${esc(RX.st[s])}</button>`;
+const stIds = s => items.filter(it => R.prof[it.id] && R.prof[it.id].s === s && it.mpos).map(it => it.id);
+const grp = () => S.pat && PAT[S.pat] ? PAT[S.pat].c : S.strat && R ? stIds(S.strat) : null;
 function natHTML(id) {
   const p = R && R.prof[id]; if (!p) return "";
   const L = p[LANG];
@@ -766,14 +783,28 @@ function vRoute(r) {
   <h3>${RX.rtWho}</h3><p class="mvw"><svg viewBox="-13 -13 26 24"><use href="#mv-${r.m}"/></svg>${esc(RX.mv[r.m])}</p><h3>${RX.rtCivs}</h3>${civBtns(r.c)}`;
 }
 function vPat(p) {
+  const cs = p.c.filter(x => byId[x]);
   return `<div class="kick">${RX.patK}</div><h2>${esc(p.n[LANG])}</h2><p class="lead">${esc(p.d[LANG])}</p><p class="cav"><b>${RX.but}:</b> ${esc(p.cv[LANG].replace(/^(Но|But)[:,]?\s*/i, ""))}</p>
-  <h3>${RX.patCivs}</h3><div class="pcs">${p.c.filter(x => byId[x]).map(x => `<div>${goBtn(x)}${R.prof[x] ? stTag(R.prof[x].s) : ""}</div>`).join("")}</div>`;
+  <h3>${RX.patCivs}</h3>${STRAT.filter(st => cs.some(x => R.prof[x] && R.prof[x].s === st)).map(st => `<div class="sgrp">${stTag(st)}<div class="gos">${cs.filter(x => R.prof[x] && R.prof[x].s === st).map(goBtn).join("")}</div></div>`).join("")}`;
 }
-const hashOf = v => !v ? "" : v.t === "node" ? v.id : v.t === "thread" ? "thread-" + v.id : v.t === "land" ? "land-" + v.id : v.t === "rs" ? "rs-" + v.id : v.t === "route" ? "route-" + v.id : v.t === "pat" ? "pat-" + v.id : "";
+function vStrat(st) {
+  const ids = stIds(st).filter(x => x !== "global");
+  const byEra = D.eras.map((e, i) => [e, ids.filter(x => eraOf(byId[x].y0) === i)]).filter(([, l]) => l.length);
+  const pats = R.pats.filter(p => p.c.some(x => R.prof[x] && R.prof[x].s === st));
+  return `<div class="kick"><span class="dot s-${st}"></span>${RX.strat}</div><h2>${esc(RX.st[st])}</h2><p class="lead">${esc(RX.stD[st])}</p>
+  <h3>${RX.stWhen}</h3><p>${esc(RX.stW[st])}</p>
+  <h3>${RX.stPrice}</h3><p>${esc(RX.stP[st])}</p>
+  <h3>${RX.stCivs} · ${ids.length}</h3>${byEra.map(([e, l]) => `<h4>${esc(e.n)}</h4><div class="gos">${l.map(goBtn).join("")}</div>`).join("")}
+  ${pats.length ? `<h3>${RX.patT}</h3><div class="gos">${pats.map(p => `<button class="go" data-pat="${p.id}">${esc(p.n[LANG])}</button>`).join("")}</div>` : ""}
+  <p class="cav">${esc(RX.noteS)}</p>`;
+}
+const hashOf = v => !v ? "" : v.t === "node" ? v.id : v.t === "thread" ? "thread-" + v.id : v.t === "land" ? "land-" + v.id : v.t === "rs" ? "rs-" + v.id : v.t === "route" ? "route-" + v.id : v.t === "pat" ? "pat-" + v.id : v.t === "strat" ? "strat-" + v.id : "";
 function rRefresh() {
   if (!R) return;
   document.querySelectorAll("#rrt .rt, #rmv .mv").forEach(g => { const r = RTE[g.dataset.rt]; g.classList.toggle("off", S.year != null && !(r.y0 <= S.year && S.year <= r.y1)); });
   document.querySelectorAll("#threads .pc").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.pat === S.pat)));
+  document.querySelectorAll("#rleg .sts [data-strat]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.strat === S.strat)));
+  document.body.classList.toggle("st-on", !!S.strat);
   document.querySelectorAll("#rland .ld, #rlab .ll").forEach(e => e.classList.toggle("sel", !!cur && cur.t === "land" && cur.id === e.dataset.land));
   document.querySelectorAll("#rres .rs").forEach(e => e.classList.toggle("sel", !!cur && cur.t === "rs" && cur.id === e.dataset.rs));
   document.querySelectorAll("#rrt .rt").forEach(e => e.classList.toggle("sel", !!cur && cur.t === "route" && cur.id === e.dataset.rt));
@@ -901,6 +932,7 @@ function render(v) {
   else if (v.t === "rs") pb.innerHTML = vRes(RSO[v.id]);
   else if (v.t === "route") pb.innerHTML = vRoute(RTE[v.id]);
   else if (v.t === "pat") pb.innerHTML = vPat(PAT[v.id]);
+  else if (v.t === "strat") pb.innerHTML = vStrat(v.id);
 }
 function setHash(h) { if (location.hash.slice(1) !== h) history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); }
 function open(v, push = true) {
@@ -909,7 +941,8 @@ function open(v, push = true) {
   if (v.t === "node") { if (S.thread && !TH[S.thread].steps.some(s => s[0] === v.id)) S.thread = null; S.sel = v.id; }
   else if (v.t === "thread") { S.thread = v.id; S.sel = null; }
   else S.sel = null;
-  if (v.t === "intro" || v.t === "rintro" || v.t === "pat") S.thread = null;
+  if (v.t === "intro" || v.t === "rintro" || v.t === "pat" || v.t === "strat") S.thread = null;
+  S.strat = v.t === "strat" ? v.id : (v.t === "node" && S.strat && R.prof[v.id] && R.prof[v.id].s === S.strat) ? S.strat : null;
   if (v.t === "pat") S.pat = v.id; else if (v.t !== "node" || (S.pat && !PAT[S.pat].c.includes(v.id))) S.pat = null;
   document.querySelectorAll("#threads .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.th === S.thread)));
   render(v); panel.scrollTop = 0; $("#pback").style.visibility = stack.length ? "visible" : "hidden";
@@ -920,14 +953,16 @@ function open(v, push = true) {
   else if (v.t === "land" || v.t === "route") { const el = document.querySelector(v.t === "land" ? `#rland [data-land="${v.id}"]` : `#rrt [data-rt="${v.id}"]`); if (el) { const b = el.getBBox(); focusSet([], [[b.x, b.y], [b.x + b.width, b.y + b.height]]); } }
   else if (v.t === "rs") { const p = RSO[v.id].p; focusSet([], [p, [p[0] + 120, p[1] + 60], [p[0] - 120, p[1] - 60]]); }
   else if (v.t === "pat") focusSet(PAT[v.id].c.filter(x => byId[x] && byId[x].pos));
+  else if (v.t === "strat") fit(true);
   else if (wasHidden && !touched) fit(true);
 }
-function close() { panel.hidden = true; stack = []; cur = null; S.sel = null; S.thread = null; S.pat = null; document.querySelectorAll("#threads .chip").forEach(c => c.setAttribute("aria-pressed", "false")); setHash(""); refresh(); }
+function close() { panel.hidden = true; stack = []; cur = null; S.sel = null; S.thread = null; S.pat = null; S.strat = null; document.querySelectorAll("#threads .chip").forEach(c => c.setAttribute("aria-pressed", "false")); setHash(""); refresh(); }
 $("#pclose").onclick = close;
 $("#pback").onclick = () => { const v = stack.pop(); if (v) open(v, false); };
 $("#how").onclick = () => open({ t: MODE === "res" ? "rintro" : "intro" });
 document.addEventListener("click", e => {
   const g = e.target.closest("[data-go]"); if (g && !g.closest("#map")) { open({ t: "node", id: g.dataset.go }); return; }
+  const sb = e.target.closest("[data-strat]"); if (sb) { if (S.strat === sb.dataset.strat && cur && cur.t === "strat") close(); else { if (MODE !== "res") setMode("res"); open({ t: "strat", id: sb.dataset.strat }); } return; }
   const pt = e.target.closest("[data-pat]"); if (pt) { if (pt.classList.contains("chip") && S.pat === pt.dataset.pat) close(); else open({ t: "pat", id: pt.dataset.pat }); return; }
   const ro = e.target.closest("[data-rso]"); if (ro) { open({ t: "rs", id: ro.dataset.rso }); return; }
   const t = e.target.closest("[data-th]"); if (t) { if (t.classList.contains("chip") && S.thread === t.dataset.th) close(); else open({ t: "thread", id: t.dataset.th }); }
@@ -983,9 +1018,9 @@ function setMode(m, first) {
   document.querySelectorAll("#mode button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === m)));
   svg.setAttribute("aria-label", m === "res" ? RX.geoAria : map ? TX.geoAria : TX.mapAria);
   if (m === "map" && S.year == null) { const v = (rOf(100) - 70) / (RMAX - 70) * 1000; yr.value = v; setYear(v); }
-  const RV = ["rintro", "land", "rs", "route", "pat"];
+  const RV = ["rintro", "land", "rs", "route", "pat", "strat"];
   if (was === "res" && cur && RV.includes(cur.t)) close();
-  if (was === "res" && S.pat) { S.pat = null; }
+  if (was === "res") { S.pat = null; S.strat = null; }
   const st = VS[m];
   const shared = (m === "res" && was === "map") || (m === "map" && was === "res");
   if (shared) { /* та же проекция: оставляем вид */ }
@@ -1048,8 +1083,8 @@ function fromHash() {
   if (h.startsWith("more-") && ARTS.has(h.slice(5))) { open({ t: "node", id: h.slice(5) }, false); openArt(h.slice(5)); return true; }
   if (!artEl.hidden) closeArt(false);
   if (h.startsWith("thread-") && TH[h.slice(7)]) { open({ t: "thread", id: h.slice(7) }, false); return true; }
-  const rm = R && h.match(/^(land|rs|route|pat)-(.+)$/);
-  if (rm && ({ land: LAND, rs: RSO, route: RTE, pat: PAT })[rm[1]][rm[2]]) { if (MODE !== "res") setMode("res"); open({ t: rm[1], id: rm[2] }, false); return true; }
+  const rm = R && h.match(/^(land|rs|route|pat|strat)-(.+)$/);
+  if (rm && ({ land: LAND, rs: RSO, route: RTE, pat: PAT, strat: { fight: 1, trade: 1, invent: 1, protected: 1 } })[rm[1]][rm[2]]) { if (MODE !== "res") setMode("res"); open({ t: rm[1], id: rm[2] }, false); return true; }
   if (byId[h]) { open({ t: "node", id: h }, false); return true; }
   return false;
 }
