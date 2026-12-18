@@ -312,6 +312,15 @@ body.civ-hi .rs:not(.hi){opacity:.35}
 body.civ-hi .rt:not(.hi) .rtl{opacity:.3}
 .rs.hi .rb{transform:scale(1.3);stroke-width:2.8}
 .rt.hi .rtl{stroke-width:3.4;opacity:1}
+body.mode-res #threads{display:none}
+body.mode-res{grid-template-rows:auto minmax(0,1fr) auto}
+.rs .rg .lk{fill:none;stroke:light-dark(#3b2a1a,#111);stroke-width:1;stroke-linecap:round}
+.stline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 4px}
+.stline span{color:var(--mute);font-size:14px}
+.pcard{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.pcard p{margin:6px 0;font-size:14.5px}
+.pcard .pt{border:0;background:none;padding:0;font:600 18px "Cormorant Garamond",Georgia,serif;color:var(--ink);cursor:pointer;text-align:left}
+.pcard .pt:hover{color:var(--acc)}
 @media(prefers-reduced-motion:reduce){.e,.n{transition:none}}
 </style>
 </head>
@@ -643,8 +652,8 @@ const RX = {
   legend: "Легенда", layers: "Слои", L: { bio: "Ландшафты", riv: "Реки", lands: "Области", res: "Ресурсы", rt: "Пути", st: "Стратегии" },
   mv: { camel: "Караваны верблюдов", ship: "Морские корабли", boat: "Речные и прибрежные суда", porter: "Носильщики и вьючные животные", llama: "Караваны лам", canoe: "Каноэ с балансиром" },
   more: "Нажмите — подробнее",
-  rt: { copper: "медь", tin: "олово", lapis: "лазурит", iron: "железо", gold: "золото", silver: "серебро", salt: "соль", incense: "ладан", spice: "пряности", silk: "шёлк", tea: "чай", jade: "нефрит", obsidian: "обсидиан", cedar: "кедр", cacao: "какао", furs: "меха", sugar: "сахар", oil: "нефть", coal: "уголь", cotton: "хлопок", amber: "янтарь", horses: "кони", rare: "редкоземельные металлы" },
-  use: "<b>Ресурсы</b> — третий вид: природа под цивилизациями. Ландшафты, реки, ресурсы и торговые пути с караванами; кружки окрашены по главной стратегии: воевать, торговать, изобретать или жить под защитой природы. Наверху — пять закономерностей." },
+  rt: { copper: "медь", tin: "олово", lapis: "лазурит", iron: "железо", gold: "золото", silver: "серебро", salt: "соль", incense: "ладан", spice: "пряности", silk: "шёлк", tea: "чай", jade: "нефрит", obsidian: "обсидиан", cedar: "кедр", cacao: "какао", furs: "меха", sugar: "сахар", oil: "нефть", coal: "уголь", cotton: "хлопок", amber: "янтарь", horses: "кони", rare: "редкие металлы", wheat: "пшеница", rice: "рис", maize: "кукуруза", potato: "картофель", fish: "рыба", coffee: "кофе", rubber: "каучук", ivory: "слоновая кость", porcelain: "фарфоровая глина", papyrus: "папирус" },
+  use: "<b>Ресурсы</b> — третий вид: природа под цивилизациями. Ландшафты, реки, ресурсы и торговые пути с караванами; кружки окрашены по главной стратегии: воевать, торговать, изобретать или жить под защитой природы. В карточке каждой цивилизации — её стратегия и закономерности, в которые она попадает." },
  en: { pats: "Patterns:", patsAria: "Patterns", geoAria: "Resource map: landscapes, rivers, resources and trade routes", view: "Resources and nature",
   lead: "Why did some peoples fight, others trade, and others invent? Often the answer lies in the land under their feet: what it gave and what it lacked.",
   read: "How to read it", reads: ["<b>Landscapes</b> are drawn as on an old map: grass strokes are steppe, dots and dunes are desert, peaks are mountains, little trees are forest and jungle, green stripes are fertile valleys. Tap an area to see the place and read about it.", "<b>Blue rivers</b> flow to the sea. The first cities grew along them.", "<b>Icons</b> are resources: metals, salt, incense, silk, oil. Tap one to see who got it.", "<b>Caravans and ships</b> travel along trade routes. Move the timeline: only the routes of that time stay on the map.", "<b>The colour of a circle</b> is the civilization's main strategy. Its card explains what it had and what it lacked."],
@@ -664,15 +673,15 @@ const RX = {
   legend: "Legend", layers: "Layers", L: { bio: "Landscapes", riv: "Rivers", lands: "Areas", res: "Resources", rt: "Routes", st: "Strategies" },
   mv: { camel: "Camel caravans", ship: "Sea-going ships", boat: "River and coastal boats", porter: "Porters and pack animals", llama: "Llama caravans", canoe: "Outrigger canoes" },
   more: "Tap for more",
-  rt: { copper: "copper", tin: "tin", lapis: "lapis lazuli", iron: "iron", gold: "gold", silver: "silver", salt: "salt", incense: "incense", spice: "spices", silk: "silk", tea: "tea", jade: "jade", obsidian: "obsidian", cedar: "cedar", cacao: "cacao", furs: "furs", sugar: "sugar", oil: "oil", coal: "coal", cotton: "cotton", amber: "amber", horses: "horses", rare: "rare earth metals" },
-  use: "<b>Resources</b> is the third view: the nature beneath civilizations. Landscapes, rivers, resources and trade routes with moving caravans; circles are coloured by main strategy: fight, trade, invent or live protected by nature. The five patterns are at the top." }
+  rt: { copper: "copper", tin: "tin", lapis: "lapis lazuli", iron: "iron", gold: "gold", silver: "silver", salt: "salt", incense: "incense", spice: "spices", silk: "silk", tea: "tea", jade: "jade", obsidian: "obsidian", cedar: "cedar", cacao: "cacao", furs: "furs", sugar: "sugar", oil: "oil", coal: "coal", cotton: "cotton", amber: "amber", horses: "horses", rare: "rare metals", wheat: "wheat", rice: "rice", maize: "maize", potato: "potato", fish: "fish", coffee: "coffee", rubber: "rubber", ivory: "ivory", porcelain: "porcelain clay", papyrus: "papyrus" },
+  use: "<b>Resources</b> is the third view: the nature beneath civilizations. Landscapes, rivers, resources and trade routes with moving caravans; circles are coloured by main strategy: fight, trade, invent or live protected by nature. Each civilization's card shows its strategy and the patterns it fits." }
 }[LANG];
 TX.res = LANG === "en" ? "Resources" : "Ресурсы";
 TX.uses.splice(Math.min(TX.uses.length, 3), 0, RX.use);
 document.querySelectorAll("#mode button").forEach(b => b.textContent = TX[b.dataset.m]);
 const STRAT = ["fight", "trade", "invent", "protected"];
 const PAT = {}, LAND = {}, RSO = {}, RTE = {};
-const RTYPE = { copper: ["metal", "#b8693a"], tin: ["metal", "#9aa6ad"], iron: ["metal", "#5d5f66"], gold: ["metal", "#d9a514"], silver: ["metal", "#c3ccd4"], lapis: ["gem", "#2c4fb3"], jade: ["gem", "#3f9a6a"], obsidian: ["gem", "#2b2630"], amber: ["gem", "#e0901c"], salt: ["salt", "#f6f3ec"], incense: ["smoke", "#c9a36b"], spice: ["smoke", "#b5452b"], silk: ["cloth", "#c2477c"], cotton: ["cloth", "#eee9dc"], tea: ["leaf", "#5c8a2e"], cacao: ["leaf", "#7a4a2a"], sugar: ["leaf", "#a7c25a"], cedar: ["log", "#7a5230"], furs: ["fur", "#8a5a32"], oil: ["drop", "#1f1a17"], coal: ["lump", "#35312e"], horses: ["horse", "#8a5c34"], rare: ["gem", "#5f7fa8"] };
+const RTYPE = { copper: ["metal", "#b8693a"], tin: ["metal", "#9aa6ad"], iron: ["metal", "#5d5f66"], gold: ["metal", "#d9a514"], silver: ["metal", "#c3ccd4"], lapis: ["gem", "#2c4fb3"], jade: ["gem", "#3f9a6a"], obsidian: ["gem", "#2b2630"], amber: ["gem", "#e0901c"], salt: ["salt", "#f6f3ec"], incense: ["smoke", "#c9a36b"], spice: ["smoke", "#b5452b"], silk: ["cloth", "#c2477c"], cotton: ["cloth", "#eee9dc"], tea: ["leaf", "#5c8a2e"], cacao: ["leaf", "#7a4a2a"], sugar: ["leaf", "#a7c25a"], cedar: ["log", "#7a5230"], furs: ["fur", "#8a5a32"], oil: ["drop", "#1f1a17"], coal: ["lump", "#35312e"], horses: ["horse", "#8a5c34"], rare: ["gem", "#5f7fa8"], wheat: ["grain", "#d4a73a"], rice: ["grain", "#b7c77f"], maize: ["grain", "#e8b923"], potato: ["lump", "#a8814f"], fish: ["fish", "#4f7fa8"], coffee: ["bean", "#6b3f22"], rubber: ["drop", "#4c6b3a"], ivory: ["tusk", "#efe6cf"], porcelain: ["pot", "#7aa6c9"], papyrus: ["leaf", "#8fae5a"] };
 const GLYPH = {
   metal: '<path d="M-6 3l2-6h8l2 6z"/>',
   gem: '<path d="M-5-1l2-3h6l2 3-5 6z"/>',
@@ -684,7 +693,12 @@ const GLYPH = {
   fur: '<path d="M-6-4l3 2 3-3 3 3 3-2-1 9H-5z"/>',
   drop: '<path d="M0-6.5C3-2 5 1 5 3a5 5 0 0 1-10 0c0-2 2-5 5-9.5z"/>',
   lump: '<path d="M-5 3l-1-4 4-3 5 1 2 4-3 3z"/>',
-  horse: '<path d="M-4 6l1-6-2-2 3-4h4l3 3-1 2-3-1-1 8z"/>'
+  horse: '<path d="M-4 6l1-6-2-2 3-4h4l3 3-1 2-3-1-1 8z"/>',
+  grain: '<path class="lk" d="M0 7.5V-5"/><ellipse cx="-2.3" cy="-3" rx="1.5" ry="2.6" transform="rotate(-30 -2.3 -3)"/><ellipse cx="2.3" cy="-3" rx="1.5" ry="2.6" transform="rotate(30 2.3 -3)"/><ellipse cx="-2.3" cy="1.6" rx="1.5" ry="2.6" transform="rotate(-30 -2.3 1.6)"/><ellipse cx="2.3" cy="1.6" rx="1.5" ry="2.6" transform="rotate(30 2.3 1.6)"/><ellipse cx="0" cy="-6" rx="1.3" ry="2.2"/>',
+  fish: '<path d="M-6.5 0c3-4.5 7.5-4.5 10.5 0-3 4.5-7.5 4.5-10.5 0z"/><path d="M3.5 0l3.5-3.5v7z"/>',
+  bean: '<ellipse rx="4" ry="5.6" transform="rotate(30)"/><path class="lk" d="M-1.6-4.2c2.4 2.2 1 5.6 3.2 8.4"/>',
+  tusk: '<path d="M-6.5 5C-6.5-1.5-1.5-6.5 6.5-6.5c-4.5 2.5-7.5 6-8.5 11.5z"/>',
+  pot: '<path d="M-3-6.5h6l-1 2.2c3 1.2 4 4.2 3 7.2-1 3-9 3-10 0-1-3 0-6 3-7.2z"/>'
 };
 const MOVER = {
   camel: '<path d="M-9 2C-9-3-6-6-3-3-1-7 3-7 4-2L7-6h3v2H8L6 2z"/><path class="lg" d="M-7 2v6M-4 2v6M3 2v6M5 2v6"/>',
@@ -773,12 +787,12 @@ function vCivRes(it) {
   const btn = (attr, o, sub) => `<button class="go" ${attr}>${esc(o.n[LANG])}${sub ? `<small class="gsub">${esc(sub)}</small>` : ""}</button>`;
   return `<div class="kick" style="--c:var(--${it.r})"><span class="dot"></span>${esc(REG[it.r].n)} · ${esc(era)}</div>
   <h2>${esc(it.n)}</h2><div class="dates">${esc(it.d)}</div>
-  ${p ? `<div class="nat nat-big">${stTag(p.s)}<p><b>${RX.had}:</b> ${esc(L.had)}</p><p><b>${RX.lacked}:</b> ${esc(L.lacked)}</p><p>${esc(L.why)}</p></div>` : ""}
+  ${p ? `<div class="stline">${stTag(p.s)}<span>${esc(RX.stD[p.s])}</span></div><div class="nat nat-big"><p><b>${RX.had}:</b> ${esc(L.had)}</p><p><b>${RX.lacked}:</b> ${esc(L.lacked)}</p><p>${esc(L.why)}</p></div>` : ""}
   ${lands.length ? `<h3>${RX.cLands}</h3><div class="gos">${lands.map(l => btn(`data-lnd="${l.id}"`, l)).join("")}</div>` : ""}
   ${rs.length ? `<h3>${RX.cRes}</h3><div class="gos">${rs.map(r => btn(`data-rso="${r.id}"`, r, RX.rt[r.t])).join("")}</div>` : ""}
   ${rts.length ? `<h3>${RX.cRoutes}</h3><div class="gos">${rts.map(r => btn(`data-rte="${r.id}"`, r, fmtY(r.y0) + " — " + fmtY(r.y1))).join("")}</div>` : ""}
   ${!rs.length && !rts.length ? `<p class="cav">${RX.cNone}</p>` : ""}
-  ${pats.length ? `<h3>${RX.cPats}</h3><div class="gos">${pats.map(q => `<button class="go" data-pat="${q.id}">${esc(q.n[LANG])}</button>`).join("")}</div>` : ""}
+  ${pats.length ? `<h3>${RX.cPats}</h3>${pats.map(q => `<div class="pcard"><button class="pt" data-pat="${q.id}">${esc(q.n[LANG])}</button><p>${esc(q.d[LANG])}</p><p class="cav"><b>${RX.but}:</b> ${esc(q.cv[LANG].replace(/^(Но|But)[:,]?\s*/i, ""))}</p></div>`).join("")}` : ""}
   ${ARTS.has(id) ? `<button class="more" data-more="${id}">${TX.more}<svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>` : ""}
   <p class="cav">${RX.cFull}</p>`;
 }
