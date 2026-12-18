@@ -263,7 +263,7 @@ body.rh-bio #rbio,body.rh-riv #rriv,body.rh-lands #rland,body.rh-lands #rlab,bod
 body.mode-res #threads .pc{display:inline-flex;align-items:center}
 body.mode-res #threads .chip[data-th]{display:none}
 #rleg{position:absolute;left:72px;bottom:16px;z-index:5;max-width:250px;background:color-mix(in srgb,var(--paper) 93%,transparent);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;box-shadow:0 2px 10px rgba(40,25,10,.12)}
-#rleg summary{cursor:pointer;font:600 16px "Cormorant Garamond",Georgia,serif;min-height:28px;display:flex;align-items:center}
+#rleg summary{cursor:pointer;gap:6px;font:600 16px "Cormorant Garamond",Georgia,serif;min-height:28px;display:flex;align-items:center}
 #rleg .lys{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
 #rleg .lys button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 9px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:inherit;cursor:pointer}
 #rleg .lys button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
@@ -321,6 +321,24 @@ body.mode-res{grid-template-rows:auto minmax(0,1fr) auto}
 .pcard p{margin:6px 0;font-size:14.5px}
 .pcard .pt{border:0;background:none;padding:0;font:600 18px "Cormorant Garamond",Georgia,serif;color:var(--ink);cursor:pointer;text-align:left}
 .pcard .pt:hover{color:var(--acc)}
+.rs.off{display:none}
+body.rh-k-nature .rs[data-k=nature],body.rh-k-labour .rs[data-k=labour],body.rh-k-capital .rs[data-k=capital],body.rh-k-knowledge .rs[data-k=knowledge]{display:none}
+#rleg .kinds{display:grid;gap:2px;margin:4px 0 8px}
+#rleg .kinds b{font-weight:600;font-size:12.5px;color:var(--mute);margin-bottom:2px}
+#rleg .kinds button{display:flex;align-items:center;gap:7px;min-height:28px;padding:0 8px;margin:0 -8px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+#rleg .kinds button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.kd{display:inline-block;width:11px;height:11px;border-radius:50%;border:2.5px solid;flex:none;background:var(--paper)}
+.kd-nature{border-color:#b8693a}.kd-labour{border-color:#9a4a3a;border-radius:3px}.kd-capital{border-color:#c9a227;border-style:double}.kd-knowledge{border-color:#4a6fa5;border-radius:2px}
+.rs[data-k=labour] .rb{stroke-dasharray:3 2}
+.rs[data-k=capital] .rb{stroke-width:2.6}
+.rs[data-k=knowledge] .rb{stroke-width:2.2}
+.per{color:var(--mute);margin:2px 0 8px}
+.kick .kd{margin-right:2px}
+#rleg .kinds,#rleg .sts{grid-template-columns:1fr 1fr;column-gap:12px}
+#rleg .kinds b,#rleg .sts b,#rleg .kinds .hint{grid-column:1/-1}
+#rleg .sts b{font-weight:600;font-size:12.5px;color:var(--mute)}
+#rleg{max-width:300px}
+#rleg .lys{margin:4px 0 6px}
 @media(prefers-reduced-motion:reduce){.e,.n{transition:none}}
 </style>
 </head>
@@ -635,7 +653,7 @@ const R = window.CIV_RES || null;
 const RX = {
  ru: { pats: "Закономерности:", patsAria: "Закономерности", geoAria: "Карта ресурсов: ландшафты, реки, ресурсы и торговые пути", view: "Ресурсы и природа",
   lead: "Почему одни народы воевали, другие торговали, а третьи изобретали? Часто ответ — в земле под ногами: что она давала и чего не хватало.",
-  read: "Как читать", reads: ["<b>Ландшафты</b> нарисованы как на старой карте: травинки — степь, точки и дюны — пустыня, зубцы — горы, деревца — леса и джунгли, зелёные полосы — плодородные долины. Нажмите на область: откроется вид местности и рассказ о ней.", "<b>Синие реки</b> текут к морю. Вдоль них и появились первые города.", "<b>Значки</b> — ресурсы: металлы, соль, ладан, шёлк, нефть. Нажмите, чтобы узнать, кому они достались.", "<b>Караваны и корабли</b> идут по торговым путям. Двигайте шкалу времени: на карте остаются только пути того времени.", "<b>Цвет кружка</b> — главная стратегия цивилизации. Её карточка объясняет, что у неё было и чего не хватало."],
+  read: "Как читать", reads: ["<b>Ландшафты</b> нарисованы как на старой карте: травинки — степь, точки и дюны — пустыня, зубцы — горы, деревца — леса и джунгли, зелёные полосы — плодородные долины. Нажмите на область: откроется вид местности и рассказ о ней.", "<b>Синие реки</b> текут к морю. Вдоль них и появились первые города.", "<b>Значки</b> — ресурсы в экономическом смысле: земля и сырьё (металлы, зерно, нефть), труд (крестьяне, рабы, мигранты), капитал (банки, биржи, деньги) и знания (библиотеки, печать, чипы). Двигайте шкалу времени: остаются только ресурсы, важные в этот год.", "<b>Караваны и корабли</b> идут по торговым путям. Двигайте шкалу времени: на карте остаются только пути того времени.", "<b>Цвет кружка</b> — главная стратегия цивилизации. Её карточка объясняет, что у неё было и чего не хватало."],
   strat: "Четыре стратегии", patT: "Пять закономерностей", noteT: "Честно о карте",
   noteS: "Карта упрощена: границы и места ресурсов — приблизительно.",
   note: "Карта упрощена: границы ландшафтов и места ресурсов показаны приблизительно, а стратегия — это главный путь цивилизации, но не единственный. Природа не решает судьбу: она задаёт условия, а выбор делают люди.",
@@ -652,11 +670,12 @@ const RX = {
   legend: "Легенда", layers: "Слои", L: { bio: "Ландшафты", riv: "Реки", lands: "Области", res: "Ресурсы", rt: "Пути", st: "Стратегии" },
   mv: { camel: "Караваны верблюдов", ship: "Морские корабли", boat: "Речные и прибрежные суда", porter: "Носильщики и вьючные животные", llama: "Караваны лам", canoe: "Каноэ с балансиром" },
   more: "Нажмите — подробнее",
-  rt: { copper: "медь", tin: "олово", lapis: "лазурит", iron: "железо", gold: "золото", silver: "серебро", salt: "соль", incense: "ладан", spice: "пряности", silk: "шёлк", tea: "чай", jade: "нефрит", obsidian: "обсидиан", cedar: "кедр", cacao: "какао", furs: "меха", sugar: "сахар", oil: "нефть", coal: "уголь", cotton: "хлопок", amber: "янтарь", horses: "кони", rare: "редкие металлы", wheat: "пшеница", rice: "рис", maize: "кукуруза", potato: "картофель", fish: "рыба", coffee: "кофе", rubber: "каучук", ivory: "слоновая кость", porcelain: "фарфоровая глина", papyrus: "папирус" },
+  rt: { copper: "медь", tin: "олово", lapis: "лазурит", iron: "железо", gold: "золото", silver: "серебро", salt: "соль", incense: "ладан", spice: "пряности", silk: "шёлк", tea: "чай", jade: "нефрит", obsidian: "обсидиан", cedar: "кедр", cacao: "какао", furs: "меха", sugar: "сахар", oil: "нефть", coal: "уголь", cotton: "хлопок", amber: "янтарь", horses: "кони", rare: "редкие металлы", wheat: "пшеница", rice: "рис", maize: "кукуруза", potato: "картофель", fish: "рыба", coffee: "кофе", rubber: "каучук", ivory: "слоновая кость", porcelain: "фарфоровая глина", papyrus: "папирус", labour: "труд", capital: "капитал", knowledge: "знания", chips: "микрочипы" },
+  K: { nature: "Сырьё", labour: "Труд", capital: "Капитал", knowledge: "Знания" }, kindT: "Виды ресурсов", now: "наши дни", period: "Важен", kHint: "Ресурс в экономике — всё, из чего создают богатство. Видны только ресурсы выбранного года.",
   use: "<b>Ресурсы</b> — третий вид: природа под цивилизациями. Ландшафты, реки, ресурсы и торговые пути с караванами; кружки окрашены по главной стратегии: воевать, торговать, изобретать или жить под защитой природы. В карточке каждой цивилизации — её стратегия и закономерности, в которые она попадает." },
  en: { pats: "Patterns:", patsAria: "Patterns", geoAria: "Resource map: landscapes, rivers, resources and trade routes", view: "Resources and nature",
   lead: "Why did some peoples fight, others trade, and others invent? Often the answer lies in the land under their feet: what it gave and what it lacked.",
-  read: "How to read it", reads: ["<b>Landscapes</b> are drawn as on an old map: grass strokes are steppe, dots and dunes are desert, peaks are mountains, little trees are forest and jungle, green stripes are fertile valleys. Tap an area to see the place and read about it.", "<b>Blue rivers</b> flow to the sea. The first cities grew along them.", "<b>Icons</b> are resources: metals, salt, incense, silk, oil. Tap one to see who got it.", "<b>Caravans and ships</b> travel along trade routes. Move the timeline: only the routes of that time stay on the map.", "<b>The colour of a circle</b> is the civilization's main strategy. Its card explains what it had and what it lacked."],
+  read: "How to read it", reads: ["<b>Landscapes</b> are drawn as on an old map: grass strokes are steppe, dots and dunes are desert, peaks are mountains, little trees are forest and jungle, green stripes are fertile valleys. Tap an area to see the place and read about it.", "<b>Blue rivers</b> flow to the sea. The first cities grew along them.", "<b>Icons</b> are resources in the economic sense: land and raw materials (metals, grain, oil), labour (peasants, slaves, migrants), capital (banks, exchanges, money) and knowledge (libraries, printing, chips). Move the timeline: only the resources that mattered in that year stay.", "<b>Caravans and ships</b> travel along trade routes. Move the timeline: only the routes of that time stay on the map.", "<b>The colour of a circle</b> is the civilization's main strategy. Its card explains what it had and what it lacked."],
   strat: "Four strategies", patT: "Five patterns", noteT: "An honest note",
   noteS: "Simplified: borders and resource sites are approximate.",
   note: "The map is simplified: landscape borders and resource sites are approximate, and a strategy is a civilization's main path, not its only one. Nature doesn't decide fate: it sets the conditions, and people make the choices.",
@@ -673,7 +692,8 @@ const RX = {
   legend: "Legend", layers: "Layers", L: { bio: "Landscapes", riv: "Rivers", lands: "Areas", res: "Resources", rt: "Routes", st: "Strategies" },
   mv: { camel: "Camel caravans", ship: "Sea-going ships", boat: "River and coastal boats", porter: "Porters and pack animals", llama: "Llama caravans", canoe: "Outrigger canoes" },
   more: "Tap for more",
-  rt: { copper: "copper", tin: "tin", lapis: "lapis lazuli", iron: "iron", gold: "gold", silver: "silver", salt: "salt", incense: "incense", spice: "spices", silk: "silk", tea: "tea", jade: "jade", obsidian: "obsidian", cedar: "cedar", cacao: "cacao", furs: "furs", sugar: "sugar", oil: "oil", coal: "coal", cotton: "cotton", amber: "amber", horses: "horses", rare: "rare metals", wheat: "wheat", rice: "rice", maize: "maize", potato: "potato", fish: "fish", coffee: "coffee", rubber: "rubber", ivory: "ivory", porcelain: "porcelain clay", papyrus: "papyrus" },
+  rt: { copper: "copper", tin: "tin", lapis: "lapis lazuli", iron: "iron", gold: "gold", silver: "silver", salt: "salt", incense: "incense", spice: "spices", silk: "silk", tea: "tea", jade: "jade", obsidian: "obsidian", cedar: "cedar", cacao: "cacao", furs: "furs", sugar: "sugar", oil: "oil", coal: "coal", cotton: "cotton", amber: "amber", horses: "horses", rare: "rare metals", wheat: "wheat", rice: "rice", maize: "maize", potato: "potato", fish: "fish", coffee: "coffee", rubber: "rubber", ivory: "ivory", porcelain: "porcelain clay", papyrus: "papyrus", labour: "labour", capital: "capital", knowledge: "knowledge", chips: "microchips" },
+  K: { nature: "Raw materials", labour: "Labour", capital: "Capital", knowledge: "Knowledge" }, kindT: "Kinds of resources", now: "today", period: "Mattered", kHint: "In economics a resource is anything wealth is made from. Only the resources of the chosen year are shown.",
   use: "<b>Resources</b> is the third view: the nature beneath civilizations. Landscapes, rivers, resources and trade routes with moving caravans; circles are coloured by main strategy: fight, trade, invent or live protected by nature. Each civilization's card shows its strategy and the patterns it fits." }
 }[LANG];
 TX.res = LANG === "en" ? "Resources" : "Ресурсы";
@@ -681,7 +701,7 @@ TX.uses.splice(Math.min(TX.uses.length, 3), 0, RX.use);
 document.querySelectorAll("#mode button").forEach(b => b.textContent = TX[b.dataset.m]);
 const STRAT = ["fight", "trade", "invent", "protected"];
 const PAT = {}, LAND = {}, RSO = {}, RTE = {};
-const RTYPE = { copper: ["metal", "#b8693a"], tin: ["metal", "#9aa6ad"], iron: ["metal", "#5d5f66"], gold: ["metal", "#d9a514"], silver: ["metal", "#c3ccd4"], lapis: ["gem", "#2c4fb3"], jade: ["gem", "#3f9a6a"], obsidian: ["gem", "#2b2630"], amber: ["gem", "#e0901c"], salt: ["salt", "#f6f3ec"], incense: ["smoke", "#c9a36b"], spice: ["smoke", "#b5452b"], silk: ["cloth", "#c2477c"], cotton: ["cloth", "#eee9dc"], tea: ["leaf", "#5c8a2e"], cacao: ["leaf", "#7a4a2a"], sugar: ["leaf", "#a7c25a"], cedar: ["log", "#7a5230"], furs: ["fur", "#8a5a32"], oil: ["drop", "#1f1a17"], coal: ["lump", "#35312e"], horses: ["horse", "#8a5c34"], rare: ["gem", "#5f7fa8"], wheat: ["grain", "#d4a73a"], rice: ["grain", "#b7c77f"], maize: ["grain", "#e8b923"], potato: ["lump", "#a8814f"], fish: ["fish", "#4f7fa8"], coffee: ["bean", "#6b3f22"], rubber: ["drop", "#4c6b3a"], ivory: ["tusk", "#efe6cf"], porcelain: ["pot", "#7aa6c9"], papyrus: ["leaf", "#8fae5a"] };
+const RTYPE = { copper: ["metal", "#b8693a"], tin: ["metal", "#9aa6ad"], iron: ["metal", "#5d5f66"], gold: ["metal", "#d9a514"], silver: ["metal", "#c3ccd4"], lapis: ["gem", "#2c4fb3"], jade: ["gem", "#3f9a6a"], obsidian: ["gem", "#2b2630"], amber: ["gem", "#e0901c"], salt: ["salt", "#f6f3ec"], incense: ["smoke", "#c9a36b"], spice: ["smoke", "#b5452b"], silk: ["cloth", "#c2477c"], cotton: ["cloth", "#eee9dc"], tea: ["leaf", "#5c8a2e"], cacao: ["leaf", "#7a4a2a"], sugar: ["leaf", "#a7c25a"], cedar: ["log", "#7a5230"], furs: ["fur", "#8a5a32"], oil: ["drop", "#1f1a17"], coal: ["lump", "#35312e"], horses: ["horse", "#8a5c34"], rare: ["gem", "#5f7fa8"], wheat: ["grain", "#d4a73a"], rice: ["grain", "#b7c77f"], maize: ["grain", "#e8b923"], potato: ["lump", "#a8814f"], fish: ["fish", "#4f7fa8"], coffee: ["bean", "#6b3f22"], rubber: ["drop", "#4c6b3a"], ivory: ["tusk", "#efe6cf"], porcelain: ["pot", "#7aa6c9"], papyrus: ["leaf", "#8fae5a"], labour: ["people", "#9a4a3a"], capital: ["coin", "#c9a227"], knowledge: ["book", "#4a6fa5"], chips: ["chip", "#3d7a7a"] };
 const GLYPH = {
   metal: '<path d="M-6 3l2-6h8l2 6z"/>',
   gem: '<path d="M-5-1l2-3h6l2 3-5 6z"/>',
@@ -698,7 +718,11 @@ const GLYPH = {
   fish: '<path d="M-6.5 0c3-4.5 7.5-4.5 10.5 0-3 4.5-7.5 4.5-10.5 0z"/><path d="M3.5 0l3.5-3.5v7z"/>',
   bean: '<ellipse rx="4" ry="5.6" transform="rotate(30)"/><path class="lk" d="M-1.6-4.2c2.4 2.2 1 5.6 3.2 8.4"/>',
   tusk: '<path d="M-6.5 5C-6.5-1.5-1.5-6.5 6.5-6.5c-4.5 2.5-7.5 6-8.5 11.5z"/>',
-  pot: '<path d="M-3-6.5h6l-1 2.2c3 1.2 4 4.2 3 7.2-1 3-9 3-10 0-1-3 0-6 3-7.2z"/>'
+  pot: '<path d="M-3-6.5h6l-1 2.2c3 1.2 4 4.2 3 7.2-1 3-9 3-10 0-1-3 0-6 3-7.2z"/>',
+  people: '<circle cx="-2.6" cy="-3.6" r="2.1"/><circle cx="3" cy="-3" r="1.8"/><path d="M-6.5 5.5c0-4.5 2-6.5 3.9-6.5s3.9 2 3.9 6.5zM0.6 5.5c0-3.8 1.3-5.5 2.4-5.5s3 1.7 3 5.5z"/>',
+  coin: '<circle r="5.6"/><path class="lk" d="M0-3.5v7M2-2.2c-.6-.8-3.6-1-3.6.6S2 .4 2 1.8s-3 1.4-3.8.4"/>',
+  book: '<path d="M-6.5-4.5c2.2-1 4.4-.8 6.5 1 2.1-1.8 4.3-2 6.5-1v9.5c-2.2-1-4.4-.8-6.5 1-2.1-1.8-4.3-2-6.5-1z"/><path class="lk" d="M0-3.5v9.5"/>',
+  chip: '<rect x="-4.2" y="-4.2" width="8.4" height="8.4" rx="1.2"/><path class="lk" d="M-6.5-2h2.3M-6.5 2h2.3M4.2-2h2.3M4.2 2h2.3M-2-6.5v2.3M2-6.5v2.3M-2 4.2v2.3M2 4.2v2.3"/>'
 };
 const MOVER = {
   camel: '<path d="M-9 2C-9-3-6-6-3-3-1-7 3-7 4-2L7-6h3v2H8L6 2z"/><path class="lg" d="M-7 2v6M-4 2v6M3 2v6M5 2v6"/>',
@@ -745,16 +769,17 @@ if (R && G) {
   }));
   $("#rmv").innerHTML = mv;
   $("#rmv").querySelectorAll(".mvs").forEach(e => rsc.push(e));
-  $("#rres").innerHTML = R.res.map((r, i) => { const [g, c] = RTYPE[r.t] || ["lump", "#777"]; return `<g class="rs" data-rs="${r.id}" style="--rc:${c};--dl:${(i * 0.37 % 3).toFixed(2)}s"><circle class="rb" r="9.5"/><use href="#gl-${g}" class="rg"/><path class="sp" d="M0-4L1-1 4 0 1 1 0 4-1 1-4 0-1-1z" transform="translate(8 -8)"/><title>Атлас цивилизаций · World Civilizations Atlas</title></g>`; }).join("");
+  $("#rres").innerHTML = R.res.map((r, i) => { const [g, c] = RTYPE[r.t] || ["lump", "#777"]; return `<g class="rs" data-rs="${r.id}" data-k="${r.k}" style="--rc:${c};--dl:${(i * 0.37 % 3).toFixed(2)}s"><circle class="rb" r="9.5"/><use href="#gl-${g}" class="rg"/><path class="sp" d="M0-4L1-1 4 0 1 1 0 4-1 1-4 0-1-1z" transform="translate(8 -8)"/><title>Атлас цивилизаций · World Civilizations Atlas</title></g>`; }).join("");
   $("#rlab").innerHTML = R.lands.map(l => `<g class="ll" data-land="${l.id}"><text>${esc(l.n[LANG])}</text></g>`).join("");
   $("#rres").querySelectorAll(".rs").forEach(el => mscaled.push({ el, pos: RSO[el.dataset.rs].p }));
   $("#rlab").querySelectorAll(".ll").forEach(el => mscaled.push({ el, pos: LAND[el.dataset.land].cp }));
   items.forEach(it => { const p = R.prof[it.id]; if (p && it.mel) it.mel.dataset.s = p.s; });
   $("#threads").insertAdjacentHTML("beforeend", R.pats.map(p => `<button class="chip pc" data-pat="${p.id}" aria-pressed="false">${esc(p.n[LANG])}</button>`).join(""));
   const L = RX.L, sw = { bio: '<i class="sw sw-bio"></i>', riv: '<i class="sw sw-riv"></i>', lands: '<i class="sw sw-lands"></i>', res: '<i class="sw sw-res"></i>', rt: '<i class="sw sw-rt"></i>', st: '<i class="sw sw-st"></i>' };
-  $("#stage").insertAdjacentHTML("beforeend", `<div id="rleg" hidden><details${innerWidth >= 700 ? " open" : ""}><summary>${RX.legend}</summary>
+  $("#stage").insertAdjacentHTML("beforeend", `<div id="rleg" hidden><details><summary>${RX.legend}</summary>
     <div class="lys">${Object.keys(L).map(k => `<button data-ly="${k}" aria-pressed="true">${sw[k]}${esc(L[k])}</button>`).join("")}</div>
-    <div class="sts">${STRAT.map(s => `<button data-strat="${s}" aria-pressed="false"><span class="dot s-${s}"></span>${esc(RX.st[s])}</button>`).join("")}</div><p class="hint">${esc(RX.stHint)}</p>
+    <div class="kinds"><b>${RX.kindT}</b>${Object.keys(RX.K).map(k => `<button data-ly="k-${k}" aria-pressed="true"><i class="kd kd-${k}"></i>${esc(RX.K[k])}</button>`).join("")}<p class="hint">${esc(RX.kHint)}</p></div>
+    <div class="sts"><b>${RX.strat}</b>${STRAT.map(s => `<button data-strat="${s}" aria-pressed="false" title="${esc(RX.stHint)}"><span class="dot s-${s}"></span>${esc(RX.st[s])}</button>`).join("")}</div>
     <p>${esc(RX.noteS)}</p></details></div><div id="rtip" hidden></div>`);
   $("#rleg").addEventListener("click", e => { const b = e.target.closest("[data-ly]"); if (!b) return; const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); document.body.classList.toggle("rh-" + b.dataset.ly, !on); });
 }
@@ -764,12 +789,14 @@ function rHover(e) {
   const t = e.target.closest && e.target.closest("[data-land],[data-rs],[data-rt]");
   if (!t || e.target.closest(".n")) { rTip.hidden = true; return; }
   const o = t.dataset.land ? LAND[t.dataset.land] : t.dataset.rs ? RSO[t.dataset.rs] : RTE[t.dataset.rt];
-  const sub = t.dataset.land ? RX.land : t.dataset.rs ? RX.rsK + " · " + RX.rt[o.t] : RX.rtK + " · " + fmtY(o.y0) + " — " + fmtY(o.y1);
+  const sub = t.dataset.land ? RX.land : t.dataset.rs ? RX.K[o.k] + " · " + perTxt(o) : RX.rtK + " · " + fmtY(o.y0) + " — " + fmtY(o.y1);
   rTip.innerHTML = `<small>${esc(sub)}</small><b>${esc(o.n[LANG])}</b><small>${RX.more}</small>`;
   const r = stage.getBoundingClientRect(); rTip.hidden = false;
   const x = Math.min(e.clientX - r.left + 14, r.width - rTip.offsetWidth - 8), y = e.clientY - r.top + 16;
   rTip.style.transform = `translate(${x}px,${y > r.height - 80 ? y - 90 : y}px)`;
 }
+const perTxt = r => r.y.map(([a, b]) => fmtY(a) + " — " + (b >= 2026 ? RX.now : fmtY(b))).join(", ");
+const rsOn = (r, y) => y == null || r.y.some(([a, b]) => a <= y && y <= b);
 const civBtns = ids => `<div class="gos">${ids.filter(x => byId[x]).map(goBtn).join("")}</div>`;
 const stTag = s => `<button class="stg s-${s}" data-strat="${s}"><span class="dot"></span>${esc(RX.st[s])}</button>`;
 const stIds = s => items.filter(it => R.prof[it.id] && R.prof[it.id].s === s && it.mpos).map(it => it.id);
@@ -789,7 +816,7 @@ function vCivRes(it) {
   <h2>${esc(it.n)}</h2><div class="dates">${esc(it.d)}</div>
   ${p ? `<div class="stline">${stTag(p.s)}<span>${esc(RX.stD[p.s])}</span></div><div class="nat nat-big"><p><b>${RX.had}:</b> ${esc(L.had)}</p><p><b>${RX.lacked}:</b> ${esc(L.lacked)}</p><p>${esc(L.why)}</p></div>` : ""}
   ${lands.length ? `<h3>${RX.cLands}</h3><div class="gos">${lands.map(l => btn(`data-lnd="${l.id}"`, l)).join("")}</div>` : ""}
-  ${rs.length ? `<h3>${RX.cRes}</h3><div class="gos">${rs.map(r => btn(`data-rso="${r.id}"`, r, RX.rt[r.t])).join("")}</div>` : ""}
+  ${rs.length ? `<h3>${RX.cRes}</h3><div class="gos">${rs.map(r => btn(`data-rso="${r.id}"`, r, RX.K[r.k].toLowerCase() + " · " + perTxt(r))).join("")}</div>` : ""}
   ${rts.length ? `<h3>${RX.cRoutes}</h3><div class="gos">${rts.map(r => btn(`data-rte="${r.id}"`, r, fmtY(r.y0) + " — " + fmtY(r.y1))).join("")}</div>` : ""}
   ${!rs.length && !rts.length ? `<p class="cav">${RX.cNone}</p>` : ""}
   ${pats.length ? `<h3>${RX.cPats}</h3>${pats.map(q => `<div class="pcard"><button class="pt" data-pat="${q.id}">${esc(q.n[LANG])}</button><p>${esc(q.d[LANG])}</p><p class="cav"><b>${RX.but}:</b> ${esc(q.cv[LANG].replace(/^(Но|But)[:,]?\s*/i, ""))}</p></div>`).join("")}` : ""}
@@ -816,7 +843,7 @@ function vLand(l) {
   <h3>${RX.civsHere}</h3>${civBtns(l.c)}`;
 }
 function vRes(r) {
-  return `<div class="kick">${RX.rsK} · ${esc(RX.rt[r.t] || r.t)}</div><h2>${esc(r.n[LANG])}</h2><p class="lead">${esc(r.d[LANG])}</p><h3>${RX.rsUsed}</h3>${civBtns(r.c)}`;
+  return `<div class="kick"><i class="kd kd-${r.k}"></i>${esc(RX.K[r.k])} · ${esc(RX.rt[r.t] || r.t)}</div><h2>${esc(r.n[LANG])}</h2><p class="per"><b>${RX.period}:</b> ${esc(perTxt(r))}</p><p class="lead">${esc(r.d[LANG])}</p><h3>${RX.rsUsed}</h3>${civBtns(r.c)}`;
 }
 function vRoute(r) {
   return `<div class="kick">${RX.rtK} · ${esc(fmtY(r.y0))} — ${esc(fmtY(r.y1))}</div><h2>${esc(r.n[LANG])}</h2><p class="lead">${esc(r.d[LANG])}</p>
@@ -841,6 +868,7 @@ function vStrat(st) {
 const hashOf = v => !v ? "" : v.t === "node" ? v.id : v.t === "thread" ? "thread-" + v.id : v.t === "land" ? "land-" + v.id : v.t === "rs" ? "rs-" + v.id : v.t === "route" ? "route-" + v.id : v.t === "pat" ? "pat-" + v.id : v.t === "strat" ? "strat-" + v.id : "";
 function rRefresh() {
   if (!R) return;
+  document.querySelectorAll("#rres .rs").forEach(g => g.classList.toggle("off", !rsOn(RSO[g.dataset.rs], S.year)));
   document.querySelectorAll("#rrt .rt, #rmv .mv").forEach(g => { const r = RTE[g.dataset.rt]; g.classList.toggle("off", S.year != null && !(r.y0 <= S.year && S.year <= r.y1)); });
   document.querySelectorAll("#threads .pc").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.pat === S.pat)));
   document.querySelectorAll("#rleg .sts [data-strat]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.strat === S.strat)));
@@ -1063,7 +1091,7 @@ function setMode(m, first) {
   items.forEach(it => { it.pos = map ? it.mpos : it.cpos; it.el = map ? it.mel : it.cel; });
   document.querySelectorAll("#mode button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === m)));
   svg.setAttribute("aria-label", m === "res" ? RX.geoAria : map ? TX.geoAria : TX.mapAria);
-  if (m === "map" && S.year == null) { const v = (rOf(100) - 70) / (RMAX - 70) * 1000; yr.value = v; setYear(v); }
+  if (m !== "circle" && S.year == null) { const v = (rOf(100) - 70) / (RMAX - 70) * 1000; yr.value = v; setYear(v); }
   const RV = ["rintro", "land", "rs", "route", "pat", "strat"];
   if (was === "res" && cur && RV.includes(cur.t)) close();
   if (was === "res") { S.pat = null; S.strat = null; }
